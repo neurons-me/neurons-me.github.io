@@ -394,7 +394,7 @@
         // drawn larger for a longer label, so its edge text still fits one line: QR.me's edge font is the square root of
         // the diameter, a character ~0.6 of it, so a label of n characters (+ its status dot) needs a diameter of about
         // (0.66 (n + 2))^2 -- the 0.66 leaves room for QR.me snapping to whole pixels a module
-        h(G.QRme, { value, diameter: GROW_ENABLED && where.length > FITS ? Math.round(Math.pow(0.66 * (where.length + 2), 2)) : 112, variant: "md", hoverFlip: true, clickFlip: false, defaultFace: "qr", showAvatarLabel: false,
+        h(G.QRme, { value, diameter: GROW_ENABLED && where.length > FITS ? Math.round(Math.pow(0.66 * (where.length + 2), 2)) : 112, variant: "md", hoverFlip: true, clickFlip: false, cursor: "pointer", defaultFace: "qr", showAvatarLabel: false,
           // its edge says only cleaker.me: short, never wrapping a corner; the name is in the .me card, where it is typed
           perimeterLabel: ME_NAMESPACE, perimeterRootLabel: ME_NAMESPACE, username: handle || "cleaker", avatarSrc: CLEAKER_FACE, avatarAlt: "cleaker",
           status: live.status, statusLabel: live.label })));
