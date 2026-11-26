@@ -446,7 +446,6 @@ https://neurons-me.github.io/Cleaker/docs/en/The-Algebra-of-Me.html
 https://neurons-me.github.io/Cleaker/docs/en/The-Flat-Universe.html
 https://neurons-me.github.io/Cleaker/docs/en/The-Model.html
 https://neurons-me.github.io/Cleaker/docs/es/El%20Universo%20Es%20Plano.html
-https://neurons-me.github.io/Cleaker/docs/es/Mision.html
 https://neurons-me.github.io/Cleaker/Python/
 https://neurons-me.github.io/Cleaker/Rust/
 https://neurons-me.github.io/Cleaker/Typescript/

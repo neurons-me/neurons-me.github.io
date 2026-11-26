@@ -1374,15 +1374,6 @@
     "kind": "doc"
   },
   {
-    "id": "cleaker-es-mision",
-    "title": "Misión",
-    "desc": "cleaker en español.",
-    "url": "https://neurons-me.github.io/Cleaker/docs/es/Mision.html",
-    "repo": "cleaker",
-    "icon": "🇪🇸",
-    "kind": "doc"
-  },
-  {
     "id": "cleaker-es-universo-plano",
     "title": "El Universo Es Plano",
     "desc": "La jerarquía es emergente, no fundamental.",
