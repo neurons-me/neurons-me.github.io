@@ -98,9 +98,9 @@ explicitly listed alternative.
   and nothing is sent.
 - *Nothing declared and nothing authorized:* the proof is not presented.
 
-Status — **Agreed.** **Candidate:** cleaker branch `fix/port-not-in-namespace` @ `d044746` (`authorizeDiscovered`, explicit
+Status — **Agreed.** **Published** in cleaker **4.0.1** (2026-11-26), from cleaker `d044746` (`authorizeDiscovered`, explicit
 `fallbackOrigins`, `TRANSPORT_NOT_DECLARED`, `TRANSPORT_PORT_CONFLICT`; contract tests K13–K17, L1–L6; run against a real
-disposable monad behind a real OpenResty door). **Published: no** — the cleaker line the candidate was cut from (`ee519ef`, 4.0.0) did not have it: there, a sign-in that
+disposable monad behind a real OpenResty door). cleaker **4.0.0** (`ee519ef`) does not have it: there, a sign-in that
 failed at its primary destination presented signed open proofs to `https://cleaker.me` and `http://localhost` (measured). What
 netget's `^3.2.1` does was not measured.
 
@@ -222,13 +222,14 @@ Rules:
    together; the grammar for it is **OPEN (D8)**.
 
 Status — rules 1, 3, 4 **Agreed**; rule 2's explicit forms **Agreed**, and what a parser does with the bare
-`host:port/path` is **implementation behavior**, not the rule. **Candidate:** cleaker `d044746` and the GUI topic
-`topic/port-namespace` (`fqdn` and `constant` carry no port; the port is in `transport`; `localhost:8191` and `localhost:8192`
-parse to the same namespace name `localhost`). **Published: no.**
+`host:port/path` is **implementation behavior**, not the rule. **Published:** cleaker **4.0.1** (from `d044746`) and
+this.gui **4.2.1** (from `b26cec18`, port-namespace): `fqdn` and `constant` carry no port; the port is in `transport`;
+`localhost:8191` and `localhost:8192` parse to the same namespace name `localhost`. `monad.ai` is not covered by this line
+(see the table).
 
 Where the parsers differ today (so nobody reads one as the other):
 
-| Behavior | Cleaker before the change (`ee519ef`, the 4.0.0 line; the one measured) | Candidate cleaker `d044746` | `monad.ai` |
+| Behavior | Cleaker 4.0.0 (`ee519ef`; the one measured) | Cleaker 4.0.1+ (from `d044746`) | `monad.ai` |
 |---|---|---|---|
 | port in `fqdn` / `constant` | yes (`localhost:8191` has constant `localhost:8191`) | no (bare; `transport.port`) | strips the port when it canonicalizes |
 | all-digit suffix after `:` | a port | a port | reads the cleaker result |
