@@ -171,6 +171,14 @@
 trucks.unit["[i]"]["="]("working", "state &gt; 1")</code>
           <span class="item-tag">Operations · Veracruz</span>
         </a>
+        <a class="item" href="https://neurons-me.github.io/.me/Demos/SmartCities/FuelDistribution/">
+          <img class="item-media" src="https://neurons-me.github.io/.me/Demos/SmartCities/FuelDistribution/assets/fuel-distribution-og.png" width="1200" height="630" alt="Map of Mexico: fuel terminals with Magna, Premium and Diesel tank levels, tank trucks on the highway corridors and a rescue unit heading to a stalled truck" />
+          <div class="item-title">Fuel Distribution and Fleet Maintenance</div>
+          <div class="item-desc">Tank trucks move Magna, Premium and Diesel across Mexico. A fault code sends the nearest technician with the right skill and the part on hand; tanks, work orders and the warehouse recompute only what they touch.</div>
+          <code class="item-code language-me">trucks[7].code["-&gt;"]("codes.s110")
+trucks["[i]"]["="]("partOk", "code.stock &gt; 0")</code>
+          <span class="item-tag">Operations · Mexico</span>
+        </a>
         <a class="item" href="https://neurons-me.github.io/.me/Demos/SmartCities/AI-Decides/">
           <img class="item-media" src="https://neurons-me.github.io/.me/Demos/SmartCities/AI-Decides/assets/ai-decides-og.png" width="1200" height="630" alt="A headway decision on GTFS-Madrid-Bench: routes, trips and frequency windows around the decided factor, next to the decision card" />
           <div class="item-title">AI decides, .me computes</div>
