@@ -948,10 +948,11 @@
         N("NetgetMark", id + "/mark", { letters: true, sx: { display: "block", width: "78% !important", alignSelf: "center", maxHeight: "100%", minHeight: 0, flexShrink: 1 } }),
       ]);
     }
-    // the .me card holds fields, so it is not itself a link (a click in a field would navigate): its title is
+    // the .me card holds fields, so it stays a div (a click in a field must not navigate):
+    // the title link stretches over the card; the identity field sits above that overlay.
     const meCard = !!(img && img.monad);
     const card = N("Card", img.qr ? id + "/card" : id, { ...(meCard ? { component: "div" } : { component: "a", href }), ...(img.qr ? { "aria-label": title + " — " + desc, title } : {}), variant: "outlined", sx: { ...cardSx, display: "flex", flexDirection: "column", gap: 1, px: 2, pt: 1.5, pb: 1,
-        ...(meCard ? { cursor: "default", "&:hover": { transform: "none" } } : {}),
+        ...(meCard ? { position: "relative", cursor: "pointer", "&:hover": { transform: "none" } } : {}),
         // cleaker: the card is its QR.me alone (it already says cleaker.me around its edge), centered
         ...(img.qr ? { alignItems: "center", justifyContent: "center", p: "3px" } : {}),
         ...(allThis ? { borderColor: "text.disabled", background: "linear-gradient(180deg, rgba(127,127,127,0.02), rgba(127,127,127,0.06))" } : {}),
@@ -978,11 +979,11 @@
               // padding), ~0.56em a character, at most the others' 0.8rem
               ? { mt: 0, whiteSpace: "nowrap", fontSize: `min(0.8rem, calc(((100cqw - 20px) / 3 - 12px) / ${(title.length * 0.56).toFixed(2)}))` }
               : { mt: 0, fontSize: "0.8rem", overflowWrap: "anywhere" } } },
-        [meCard ? N("Link", id + "/title-link", { href, underline: "hover", color: "inherit" }, [title]) : title]),
+        [meCard ? N("Link", id + "/title-link", { href, underline: "hover", color: "inherit", sx: { "&::after": { content: '""', position: "absolute", inset: 0, zIndex: 1 } } }, [title]) : title]),
       // All.This has no description: its picture grows into that room and the title sits at the card's bottom
       img.graph || img.qr ? null
         // .me: "Who am I." is where you say who you are (MeIdentityField: name, then secret)
-        : meCard ? N("Box", id + "/who", { sx: { minWidth: 0, [MOBILE]: { display: "none" } } }, [N("MeIdentityField", id + "/field", {})])
+        : meCard ? N("Box", id + "/who", { sx: { position: "relative", zIndex: 2, minWidth: 0, [MOBILE]: { display: "none" } } }, [N("MeIdentityField", id + "/field", {})])
         : N("Typography", id + "/desc", { variant: "body2", color: "text.secondary", sx: { ...TWO_LINES, fontSize: "0.825rem", lineHeight: 1.5, [MOBILE]: { display: "none" } } }, [desc]),
     ].filter(Boolean));
     // cleaker grows (GrowCard) when a name is typed: its QR then holds name.cleaker.me
