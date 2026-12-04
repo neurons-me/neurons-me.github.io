@@ -7,7 +7,7 @@
   if (window.MeSiblings) return;
   var ME = "https://neurons-me.github.io";
   var ROBOTS = [["ContextLab", "/robots/context-lab/"], ["Space", "/.me/Demos/Robots/Space/"], ["Warehouse", "/.me/Demos/Robots/Warehouse/"], ["Swarm", "/.me/Demos/Robots/Swarm/"]];
-  var CITIES = [["Veracruz.Port", "/.me/Demos/SmartCities/Veracruz.Port/"], ["FuelDistribution", "/.me/Demos/SmartCities/FuelDistribution/"], ["AI-Decides", "/.me/Demos/SmartCities/AI-Decides/"], ["AntCity", "/.me/Demos/SmartCities/AntCity/"],
+  var CITIES = [["Veracruz.Port", "/.me/Demos/SmartCities/Veracruz.Port/"], ["FuelDistribution", "/.me/Demos/SmartCities/FuelDistribution/"], ["Fuel-AI-Decides", "/.me/Demos/SmartCities/Fuel-AI-Decides/"], ["AI-Decides", "/.me/Demos/SmartCities/AI-Decides/"], ["AntCity", "/.me/Demos/SmartCities/AntCity/"],
     ["CityDelivery", "/.me/Demos/SmartCities/CityDelivery/"], ["SelfCleaningCity", "/.me/Demos/SmartCities/SelfCleaningCity/"], ["GTFS Madrid", "/.me/Tests/gtfs-madrid-universe.html"]];
   // parent path → its children (one level). Aliases: /.me/Demos/Robots/ and /.me/Demos/SmartCities/ redirect to the hubs.
   var MAP = {
