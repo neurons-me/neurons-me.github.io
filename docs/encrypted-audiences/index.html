@@ -115,7 +115,7 @@
         <pre class="me-code code"></pre><button>Run</button> <pre class="out" hidden></pre>
       </div>
 
-      <p class="live-kernel" style="font-weight:400;">AND (XOR shares), minus and groups: in the v4.2.1 source, not exported by npm. See <a href="https://neurons-me.github.io/.me/docs/Audiences.html">Audiences</a>.</p>
+      <p class="live-kernel" style="font-weight:400;">AND (XOR shares), minus and groups: in the source since 4.2.0, exported on npm since 4.5.0 (the steps above run 4.2.1). See <a href="https://neurons-me.github.io/.me/docs/Audiences.html">Audiences</a>.</p>
     </section>
 
     <section>
@@ -138,13 +138,14 @@
     </section>
 
     <section id="status">
-      <p class="section-label">Status in this.me 4.2.1</p>
+      <p class="section-label">Status in this.me 4.5.0</p>
       <div class="item" style="cursor:default;">
         <div class="item-desc" style="margin-top:0;color:#d4d4d8;">
-          Kernel: this.me 4.2.1<br>
-          <strong>OR / AND (XOR shares) / minus</strong> — implemented and tested in the 4.2.1 source; not exported by the npm 4.2.1 package.<br>
+          Kernel: this.me 4.5.0 (the live steps above run 4.2.1)<br>
+          <strong>OR / AND (XOR shares) / minus</strong> — implemented in <code>Typescript/src/audience.ts</code> (in the source since 4.2.0), tested by <code>tests/Security/audience-algebra.test.ts</code> (16 cases, laws L1–L9), exported on npm since 4.5.0: <code>sealAudience</code>, <code>openAudience</code>, <code>audienceId</code>, and <code>canonicalize</code>, <code>group</code>, <code>minus</code> as ESM named exports. Not exported by npm 4.2.1–4.4.0.<br>
+          <strong>Payload</strong> — the sealed value is a v4 blob: Keccak-256 keystream XOR, 16-byte random nonce, HMAC-Keccak-256 tag (16 bytes), keys from the content key by HKDF-SHA-256. Not AES-GCM. <strong>Wrap</strong> — <code>wrapSecretV1</code>: ECDH-ES P-256, HKDF-SHA-256, AES-256-GCM, one per recipient.<br>
           <strong>From npm 4.2.1</strong> — OR by wrapping one secret per recipient with <code>ME.wrapSecretV1</code>. Concept and status per implementation: <a href="https://neurons-me.github.io/.me/docs/Audiences.html">Audiences</a>.<br>
-          <strong>group:name</strong> — partial (Cleaker roles only). <strong>surface[a+b] / audienceSeed</strong> and <strong>key distribution</strong> — not implemented.
+          <strong>group()</strong> — an immutable set identified by its canonical form: implemented and tested. <strong>group:name</strong> — partial (Cleaker roles only); named group pointers with history, <strong>surface[a+b] / audienceSeed</strong> and <strong>key distribution</strong> — not implemented.
         </div>
       </div>
 <pre style="background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>import ME from "this.me"; // 4.2.1
