@@ -1116,7 +1116,7 @@
       sx: { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: 13, fontWeight: 600, color: "text.primary", whiteSpace: "nowrap" } }, text);
   }
 
-  // 4.4.5 UMD does not export CleakerQrMenu / panelPositionFor. Namespace passes
+  // Fallback only (a this.gui without CleakerMark, < 4.5.1). 4.4.5 UMD does not export CleakerQrMenu / panelPositionFor. Namespace passes
   // layout.left (Monad etc.) and layout.search into CleakerQrMenu, but the menu
   // never renders those fields (only layout.brand, in the position grid). Theme
   // is not a menu slot at all (ThemeLauncher lives in the left-rail footer).
@@ -1182,6 +1182,7 @@
   function HomeApp(p) {
     const [narrow, setNarrow] = React.useState(() => window.matchMedia("(max-width: 599px)").matches);
     const [qrMenuOpen, setQrMenuOpen] = React.useState(false);
+    const [qrCorner, setQrCorner] = React.useState(() => (G.readQrMePosition ? G.readQrMePosition(undefined, "top-right") : "top-right"));
     const qrCellRef = React.useRef(null);
     const menuRef = React.useRef(null);
     React.useEffect(() => {
@@ -1222,7 +1223,15 @@
       ? h(QrBadge, { value: qrValue, clickFlip: false, hoverFlip: false, cursor: "pointer" })
       : h(G.QRme, { variant: "topbar", value: qrValue, clickFlip: false, hoverFlip: false, cursor: "pointer" });
     // Pure QR at top-right (no "cleaker.me" label; name stays on title/aria). Brand takes the other end.
-    const identity = h(BarBrandCell || G.Box, {
+    // The person's QR is .GUI's own mark (this.gui >= 4.5.2): GUI.CleakerMark -- the badge and Cleaker's own panel
+    // (CleakerQrMenu: the QR, the position, QR settings with QR.Position, themes and light/dark, and the sign-in that
+    // names the .me). The person picks its corner there; placeMarks puts the brand at the other end.
+    const official = typeof G.CleakerMark === "function";
+    const markSlot = (c) => (typeof placeMarks === "function" ? placeMarks({ identity: c, bars: { top: true, left: false }, narrow, brand: true }).identity : "top.end");
+    const identity = official ? h(G.CleakerMark, {
+      namespace: CLEAKER_NS, corner: qrCorner, slot: markSlot(qrCorner), brand: { label: "neurons.me" },
+      onMoveTo: (c) => { if (G.writeQrMePosition) G.writeQrMePosition(c); setQrCorner(c); },
+    }) : h(BarBrandCell || G.Box, {
       ref: qrCellRef,
       component: "button", type: "button", title: CLEAKER_NS, "aria-label": CLEAKER_NS,
       "aria-haspopup": "dialog", "aria-expanded": qrMenuOpen,
@@ -1231,7 +1240,7 @@
       sx: { width: 48, height: 48, minWidth: 48, flex: "none", p: 0, m: 0, border: 0, background: "none", color: "inherit", cursor: "pointer" },
     }, qr);
     const placement = typeof placeMarks === "function"
-      ? placeMarks({ identity: "top-right", bars: { top: true, left: false }, narrow, brand: true })
+      ? placeMarks({ identity: official ? qrCorner : "top-right", bars: { top: true, left: false }, narrow, brand: true })
       : { identity: "top.end", brand: "top.start" };
     const marks = typeof marksInBars === "function"
       ? marksInBars(placement, {
@@ -1246,7 +1255,8 @@
         noBorder: true,
         toolbarSx: { pl: 0.25 },
         // Brand stays in the layout (placeMarks / top.start) but is visually hidden so only the hero logo shows.
-        elementsLeftSx: { pl: 1, visibility: "hidden", pointerEvents: "none" },
+        // (only while the brand holds that end: the person's QR may sit there instead)
+        elementsLeftSx: placement.brand === "top.start" ? { pl: 1, visibility: "hidden", pointerEvents: "none" } : { pl: 1 },
         elementsLeft: [...(marks.topStart || [])],
         ...((marks.topEnd && marks.topEnd.length) ? { elementsRight: marks.topEnd } : {}),
       },
@@ -1254,7 +1264,7 @@
     return h(G.Box, { ...nodeAttrs(p), sx: { minHeight: "100vh", bgcolor: "background.default", color: "text.primary" } }, [
       shell,
       marks.float && FloatingMark ? h(FloatingMark, { corner: marks.float.corner }, marks.float.element) : null,
-      qrMenuOpen ? h(QrToolsMenu, { onClose: () => setQrMenuOpen(false), menuRef }) : null,
+      !official && qrMenuOpen ? h(QrToolsMenu, { onClose: () => setQrMenuOpen(false), menuRef }) : null,
     ].filter(Boolean));
   }
 
