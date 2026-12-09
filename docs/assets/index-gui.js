@@ -1,4 +1,4 @@
-// neurons.me index (https://neurons-me.github.io/) on .GUI 4.5.2. Loaded by docs/index.html.
+// neurons.me index (https://neurons-me.github.io/) on .GUI 4.5.3. Loaded by docs/index.html.
 // Case 2 AppShell layout (namespace cleaker.me, brand neurons.me @ neurons-me.github.io).
 // Everything renders through GUI.mount + GUI registry types (Layout/Footer, Card, Box, Typography,
 // Link, Chip, SearchBar). Two small page-local types fill gaps the registry doesn't cover:
