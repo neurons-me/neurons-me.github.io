@@ -386,7 +386,10 @@
     // drawn at 112px (its module grid needs the room) and scaled uniformly into the tile; SVG stays sharp as it grows.
     // the mark is taken out of flow (position: absolute) so its unscaled 147px box cannot stretch a compact card;
     // on phones the wrapper keeps a fixed layout size and the visual scale fills the card.
-    return h(G.Box, { ...nodeAttrs(p), ref: boxRef, title: live.label, "data-ns-status": live.status, sx: { width: "100%", height: "100%", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 0, minHeight: 0, minWidth: 0,
+    const draw = (t) => h(G.Box, { ...nodeAttrs(p), ref: (el) => { boxRef.current = el; if (t) t.ref.current = el; }, title: live.label, "data-ns-status": live.status,
+        ...(t ? { role: "button", tabIndex: 0, "aria-label": "QR.me: " + live.label, "aria-expanded": t.open, "aria-haspopup": "dialog",
+          onClick: (e) => { e.preventDefault(); t.toggle(); }, onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t.toggle(); } } } : {}),
+        sx: { cursor: "pointer", width: "100%", height: "100%", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 0, minHeight: 0, minWidth: 0,
         [MOBILE]: { width: 78, height: 78 }, [NARROW]: { width: 64, height: 64 } } },
       h(G.Box, { sx: { position: "absolute", left: "50%", top: "50%", flexShrink: 0, aspectRatio: "1 / 1", transform: `translate(-50%, -50%) scale(${fit})`, transformOrigin: "center center", transition: "transform 380ms cubic-bezier(.2,.8,.2,1)" } },
         // the card IS the QR.me: the namespace around its edge (cleaker.me, or name.cleaker.me as it is typed, the root
@@ -398,6 +401,12 @@
           // its edge says only cleaker.me: short, never wrapping a corner; the name is in the .me card, where it is typed
           perimeterLabel: ME_NAMESPACE, perimeterRootLabel: ME_NAMESPACE, username: handle || "cleaker", avatarSrc: CLEAKER_FACE, avatarAlt: "cleaker",
           status: live.status, statusLabel: live.label })));
+    // The card IS the page's QR.me (no second one in a corner): a click opens .GUI's own panel (GUI.CleakerMark,
+    // this.gui >= 4.5.3 draws it from `trigger`) -- the QR, the position, QR settings (themes, light/dark, inspector,
+    // grid) and the sign-in that names cleaker.me.
+    if (typeof G.CleakerMark !== "function") return draw(null);
+    return h(G.CleakerMark, { namespace: ME_NAMESPACE, corner: G.readQrMePosition ? G.readQrMePosition(undefined, "top-right") : "top-right",
+      brand: null, username: handle || undefined, trigger: draw, "data-gui-node-id": "GUI.content.cards.cleaker.qr" });
   }
   // The .me card's "Who am I.": a name field; selecting it brings a secret field under it. Enter with both builds the
   // .me (see the secret-mode note above); held, the card shows the name, a short fingerprint and "destroy".
@@ -951,7 +960,7 @@
     // the .me card holds fields, so it stays a div (a click in a field must not navigate):
     // the title link stretches over the card; the identity field sits above that overlay.
     const meCard = !!(img && img.monad);
-    const card = N("Card", img.qr ? id + "/card" : id, { ...(meCard ? { component: "div" } : { component: "a", href }), ...(img.qr ? { "aria-label": title + " — " + desc, title } : {}), variant: "outlined", sx: { ...cardSx, display: "flex", flexDirection: "column", gap: 1, px: 2, pt: 1.5, pb: 1,
+    const card = N("Card", img.qr ? id + "/card" : id, { ...(meCard || (img.qr && G.CleakerMark) ? { component: "div" } : { component: "a", href }), ...(img.qr ? { "aria-label": title + " — " + desc, title } : {}), variant: "outlined", sx: { ...cardSx, display: "flex", flexDirection: "column", gap: 1, px: 2, pt: 1.5, pb: 1,
         ...(meCard ? { position: "relative", cursor: "pointer", "&:hover": { transform: "none" } } : {}),
         // cleaker: the card is its QR.me alone (it already says cleaker.me around its edge), centered
         ...(img.qr ? { alignItems: "center", justifyContent: "center", p: "3px" } : {}),
@@ -1226,7 +1235,9 @@
     // The person's QR is .GUI's own mark (this.gui >= 4.5.2): GUI.CleakerMark -- the badge and Cleaker's own panel
     // (CleakerQrMenu: the QR, the position, QR settings with QR.Position, themes and light/dark, and the sign-in that
     // names the .me). The person picks its corner there; placeMarks puts the brand at the other end.
+    // The index has no corner QR: the cleaker card is the page's QR.me (CleakerQRme opens .GUI's panel from it).
     const official = typeof G.CleakerMark === "function";
+    const noCornerQr = official;
     const markSlot = (c) => (typeof placeMarks === "function" ? placeMarks({ identity: c, bars: { top: true, left: false }, narrow, brand: true }).identity : "top.end");
     const identity = official ? h(G.CleakerMark, {
       namespace: CLEAKER_NS, corner: qrCorner, slot: markSlot(qrCorner), brand: { label: "neurons.me" },
@@ -1240,15 +1251,17 @@
       sx: { width: 48, height: 48, minWidth: 48, flex: "none", p: 0, m: 0, border: 0, background: "none", color: "inherit", cursor: "pointer" },
     }, qr);
     const placement = typeof placeMarks === "function"
-      ? placeMarks({ identity: official ? qrCorner : "top-right", bars: { top: true, left: false }, narrow, brand: true })
+      ? placeMarks({ identity: official && !noCornerQr ? qrCorner : "top-right", bars: { top: true, left: false }, narrow, brand: true })
       : { identity: "top.end", brand: "top.start" };
-    const marks = typeof marksInBars === "function"
+    const marks0 = typeof marksInBars === "function"
       ? marksInBars(placement, {
           identity,
           brand,
           brandText: h(BrandWhere, { where: "@" + APP_SURFACE }),
         }, { topText: true })
       : { topStart: [{ type: "action", props: { element: brand } }], topEnd: [{ type: "action", props: { element: identity } }], leftFooter: [], float: null };
+    // identity at top-right, then dropped: only the (hidden) brand keeps the bar's start
+    const marks = noCornerQr ? { ...marks0, topEnd: [], float: null } : marks0;
     const shell = h(Layout, {
       TopBar: {
         hideBrand: true,
