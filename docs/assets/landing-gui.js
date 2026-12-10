@@ -140,7 +140,15 @@
   // me:// sibling switcher: ▾ after a path segment lists the pages at the same level (shared map + menu: /assets/me-siblings.js, loaded on demand)
   function SibSlot(p) { var f = React.useState(0)[1]; React.useEffect(function () { if (window.MeSiblings) return; var on = function () { f(1); }; addEventListener("me-siblings", on); if (!document.getElementById("me-siblings")) { var s = document.createElement("script"); s.id = "me-siblings"; s.src = "/assets/me-siblings.js?v=4"; document.head.appendChild(s); } return function () { removeEventListener("me-siblings", on); }; }, []); return window.MeSiblings ? window.MeSiblings.node(p.path, p.i) : null; }
   function LandingTopBar(p) {
-    const seg = (s, i) => [i > 0 && !page.path[i - 1].text.endsWith("://") ? h(Box, { component: "span", key: `sep${i}`, sx: { color: "text.disabled", mx: .15 } }, "/") : null,
+    // The bar shows the real path (`/.me/Demos/SmartCities`), not the scheme: `me://` stays in the data (the sibling
+    // menus read its href) and is drawn as the leading `/`, then the root it points to (`.me` for /.me/) unless the next
+    // segment already is it. Same rule as /.me/assets/landing-gui/landing-gui.js.
+    const PP = page.path, scheme = (j) => !!PP[j] && /:\/\/$/.test(PP[j].text);
+    const rootOf = (x) => (/\/\.me\/?$/.test(x.href || "") ? ".me" : ""), slash = (k) => h(Box, { component: "span", key: k, sx: { color: "text.disabled", fontFamily: MONO, fontSize: { xs: 12, sm: 13 } } }, "/");
+    const seg = (s, i) => scheme(i) ? (rootOf(s) && !(PP[i + 1] && PP[i + 1].text === rootOf(s))
+        ? [slash("lead"), h(Link, { key: "root", href: s.href, underline: "hover", title: s.title, sx: { color: "primary.main", fontFamily: MONO, fontSize: { xs: 12, sm: 13 } } }, rootOf(s))]
+        : rootOf(s) ? [slash("lead")] : [h(Link, { key: "root", href: s.href, underline: "hover", title: s.title, sx: { color: "text.disabled", fontFamily: MONO, fontSize: { xs: 12, sm: 13 } } }, "/")])
+      : [i > 0 && !(scheme(i - 1) && !(rootOf(PP[i - 1]) && PP[i].text !== rootOf(PP[i - 1]))) ? h(Box, { component: "span", key: `sep${i}`, sx: { color: "text.disabled", mx: .15 } }, "/") : null,
       s.href ? h(Link, { key: s.text, href: s.href, underline: "hover", title: s.title, sx: { color: "primary.main", fontFamily: MONO, fontSize: { xs: 12, sm: 13 } } }, s.text)
         : h(Box, { component: "span", key: s.text, "aria-current": "page", sx: { color: "text.primary", fontFamily: MONO, fontSize: { xs: 12, sm: 13 }, fontWeight: 600 } }, s.text), h(SibSlot, { key: "sib" + i, path: page.path, i: i })];
     return h(Box, { component: "nav", "aria-label": "me path", "data-gui-node-id": p["data-gui-node-id"], sx: { position: "sticky", top: 0, zIndex: 100, display: "flex", alignItems: "center", gap: { xs: .5, sm: 1.25 }, px: { xs: .75, sm: 2.5 }, minHeight: 48, borderBottom: 1, borderColor: "divider", bgcolor: "background.paper" } },

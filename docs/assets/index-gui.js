@@ -1257,7 +1257,7 @@
       ? marksInBars(placement, {
           identity,
           brand,
-          brandText: h(BrandWhere, { where: "@" + APP_SURFACE }),
+          brandText: h(BrandWhere, { where: APP_SURFACE }),
         }, { topText: true })
       : { topStart: [{ type: "action", props: { element: brand } }], topEnd: [{ type: "action", props: { element: identity } }], leftFooter: [], float: null };
     // identity at top-right, then dropped: only the (hidden) brand keeps the bar's start

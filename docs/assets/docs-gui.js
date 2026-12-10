@@ -62,7 +62,7 @@
     const [, setPath] = React.useState(location.pathname);
     React.useEffect(() => { knownUrls.then(setKnown); const f = () => setPath(location.pathname); addEventListener("docs-gui:nav", f); return () => removeEventListener("docs-gui:nav", f); }, []);
     const linkSx = { color: "text.secondary", textDecoration: "none", borderRadius: 1, px: 0.25, "&:hover": { color: "primary.main", textDecoration: "underline" } };
-    const parts = [h(G.Box, { component: "a", key: "me", href: HOST + "/", sx: { ...linkSx, fontWeight: 700, color: "text.primary" } }, "me://")];
+    const parts = [h(G.Box, { component: "a", key: "me", href: HOST + "/", title: "neurons-me.github.io", sx: { ...linkSx, fontWeight: 700, color: "text.disabled", px: 0 } }, "/")]; // the real path, not the me:// scheme (P keeps it for the sibling menus)
     const cs = crumbs(), P = [{ text: "me://", href: HOST + "/" }].concat(cs.map((c) => ({ text: c.label, href: c.current ? null : c.url })));
     cs.forEach((c, i) => {
       if (i > 0) parts.push(h(G.Box, { component: "span", key: "s" + i, "aria-hidden": "true", sx: { color: "text.disabled", px: 0.25 } }, "/"));
