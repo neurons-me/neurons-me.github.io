@@ -11,6 +11,8 @@
     ["CityDelivery", "/.me/Demos/SmartCities/CityDelivery/"], ["SelfCleaningCity", "/.me/Demos/SmartCities/SelfCleaningCity/"], ["GTFS Madrid", "/.me/Tests/gtfs-madrid-universe.html"]];
   // parent path → its children (one level). Aliases: /.me/Demos/Robots/ and /.me/Demos/SmartCities/ redirect to the hubs.
   var MAP = {
+    // the host's own level (neurons-me.github.io/…): what the root's ▾ lists, as on the site's index
+    "/": [["Docs", "/docs/"], [".me", "/.me/"], ["netget", "/netget/"], ["Cleaker", "/Cleaker/"], ["monad", "/monad/"], ["GUI", "/GUI/"], ["mlearning.studio", "/mlearning.studio/"], [".wallet", "/.wallet/"]],
     "/.me/": [["Docs", "/.me/docs/"], ["Demos", "/.me/Demos/"], ["Benchmarks", "/.me/docs/Benchmarks/"], ["Tests", "/.me/tests/"], ["LLMS", "/.me/LLMS/"]],
     "/.me/Demos/": [["SmartCities", "/smart-cities/"], ["Robots", "/robots/"], ["SocialGraphs", "/social-graphs/"], ["DigitalSpaceAlgebra", "/digital-space-algebra/"],
       ["WalletSplit", "/.me/Typescript/typedocs/examples/WalletSplit.html"], ["AffinityModel", "/.me/Demos/AffinityModel/"], ["Shops", "/.me/Typescript/typedocs/examples/Shops_Admin.html"]],
@@ -22,26 +24,37 @@
     "/.me/tests/": [["Axioms", "/.me/tests/axioms/"], ["Identity", "/.me/tests/identity/"], ["Space Algebra", "/.me/tests/space-algebra/"],
       ["Guarantees", "/.me/tests/guarantees/"], ["Security", "/.me/tests/security/"], ["Last run", "/.me/tests/runs/2026-10-26/"]],
   };
+  // The docs level: the pages of /.me/docs/ one level down, from the docs cards the page already carries
+  // (#doc-card-index, the same list the docs index draws). Without that index the level has no list (no ▾).
+  try {
+    var idx = document.getElementById("doc-card-index"), cards = idx ? JSON.parse(idx.textContent || "{}") : null;
+    if (cards) { var docs = [];
+      Object.keys(cards).forEach(function (k) { if (/^\/\.me\/docs\/[^/]+(\.html|\/)$/.test(k)) docs.push([String(cards[k].title || k).replace(/^\.me\s+/, ""), k]); });
+      if (docs.length) MAP["/.me/docs/"] = docs; }
+  } catch (e) {}
   var pathOf = function (u) { try { return decodeURI(new URL(u, location.href).pathname).replace(/index\.html?$/i, ""); } catch (e) { return null; } };
   var norm = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
   function list(P, i) {
-    var parent = i > 0 && P[i - 1] && P[i - 1].href && MAP[pathOf(P[i - 1].href)];
+    var parent = i > 0 ? (P[i - 1] && P[i - 1].href && MAP[pathOf(P[i - 1].href)]) : MAP["/"];
     var here = pathOf(P[i].href || location.href), any = false;
     var items = (parent || []).map(function (x) { var cur = pathOf(ME + x[1]) === here || norm(x[0]) === norm(P[i].text); any = any || cur; return { text: x[0], href: ME + x[1], current: cur }; });
     if (any) return items;
     // A top-level page shown deeper (me:// / Docs / Benchmarks): fall back to the me:// list when its path is in it.
-    return i > 0 && parent !== MAP["/.me/"] && MAP["/.me/"].some(function (x) { return pathOf(ME + x[1]) === here; }) ? list([{ href: ME + "/.me/" }, P[i]], 1) : null;
+    return i > 0 && parent !== MAP["/.me/"] && MAP["/.me/"] && MAP["/.me/"].some(function (x) { return pathOf(ME + x[1]) === here; }) ? list([{ href: ME + "/.me/" }, P[i]], 1) : null;
   }
   var h = React.createElement, G = window.GUI, Menu = G.Molecules.Menu, MenuItem = G.Molecules.MenuItem, Box = G.Atoms.Box, IconButton = G.Atoms.IconButton;
   var MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", n = 0;
-  var chevron = h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "currentColor", "aria-hidden": "true", style: { display: "block" } }, h("path", { d: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" }));
+  // the ▾ is part of its segment: the glyph is cropped to its own ink (6 × 3.75, under the x-height of 13px mono) so its
+  // box IS its ink: 3px + the letter's bearing ≈ 4px before it, and the next "/" keeps its usual ~4px after it. The hit
+  // area reaches back over its own segment (::before), never past the path's end (that would read as overflow)
+  var chevron = h("svg", { viewBox: "6 8.5 12 7.5", width: 6, height: 3.75, fill: "currentColor", "aria-hidden": "true", style: { display: "block" } }, h("path", { d: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" }));
   function Switcher(p) {
     var st = React.useState(null), anchor = st[0], setAnchor = st[1], idr = React.useRef("me-sib-" + (++n)), id = idr.current;
     var close = function () { setAnchor(null); }, label = "Pages at the same level as " + p.label;
     return h(React.Fragment, null,
       h(IconButton, { size: "small", "data-sibling-switcher": p.label, "aria-label": label, title: "Same level", "aria-haspopup": "menu", "aria-expanded": anchor ? "true" : "false", "aria-controls": anchor ? id : undefined,
         onClick: function (e) { setAnchor(anchor ? null : e.currentTarget); },
-        sx: { color: "text.secondary", p: 0, ml: .1, width: { xs: 32, sm: 24 }, height: { xs: 32, sm: 24 }, borderRadius: 1, flexShrink: 0, "&:hover": { color: "text.primary" } } }, chevron),
+        sx: { color: "text.secondary", p: 0, ml: "3px", mr: "1.5px", width: 6, height: 12, minWidth: 6, borderRadius: 1, flexShrink: 0, overflow: "visible", "&::before": { content: '""', position: "absolute", inset: { xs: "-10px 0 -10px -12px", sm: "-6px 0 -6px -6px" } }, "&:hover": { color: "text.primary" } } }, chevron),
       h(Menu, { id: id, anchorEl: anchor, open: !!anchor, onClose: close, "data-gui-inspector-control": "true", marginThreshold: 8,
         anchorOrigin: { vertical: "bottom", horizontal: "left" }, transformOrigin: { vertical: "top", horizontal: "left" },
         slotProps: { list: { "aria-label": label, dense: true }, paper: { sx: { mt: .5, minWidth: 200, maxWidth: "calc(100vw - 16px)" } } } },
