@@ -1,4 +1,4 @@
-// Robots that understand context: .GUI page (this.gui@4.5.4, SRI-pinned in index.html, sha256-checked below)
+// Robots that understand context: .GUI page (this.gui@4.5.6, SRI-pinned in index.html, sha256-checked below)
 // over the real, unmodified this.me@4.2.0 kernel from npm (jsDelivr, unpkg fallback; sha256-checked before import).
 //
 //   KERNEL (this.me):  robots-context-lab.js runs the steps of Robots_Contexts.ts on one kernel; every value shown
@@ -12,7 +12,7 @@ import { runScript, ROBOTS } from "./robots-context-lab.js";
 
 const KERNEL = { version: "4.2.0", sha256: "8cc94d5273b05728713e7c06bcba6ab0d88c85d2a748dc885e7bca745605a61a",
   urls: ["https://cdn.jsdelivr.net/npm/this.me@4.2.0/dist/me.es.js", "https://unpkg.com/this.me@4.2.0/dist/me.es.js"] };
-const GUI_PIN = { url: "https://cdn.jsdelivr.net/npm/this.gui@4.5.4/dist/this.gui.umd.js", sha256: "308d1c1b59fac197a1e9f7c2fbf1b1aea491baf747b0b1905a74611a814f69e2" };
+const GUI_PIN = { url: "https://cdn.jsdelivr.net/npm/this.gui@4.5.6/dist/this.gui.umd.js", sha256: "6bac985ee87473ffbae49d1405e1e723f3653049b70ce9ce27b171bb87630be6" };
 const SRC_URL = "https://raw.githubusercontent.com/neurons-me/.me/main/Typescript/tests/Demos/Robots_Contexts.ts";
 const SRC_LINK = "https://github.com/neurons-me/.me/blob/main/Typescript/tests/Demos/Robots_Contexts.ts";
 
@@ -196,13 +196,47 @@ const PATH_SEGMENTS = [
   { text: "Robots", href: "https://neurons-me.github.io/robots/", title: "Robots" },
   { text: "ContextLab", href: null, title: "This page" },
 ];
+// ── where you are, as ONE .GUI component: GUI.Address (this.gui >= 4.5.6; the same one the .me pages use). The host
+//    and the path read as the URL (neurons-me.github.io / robots / ContextLab), a ▾ on every level the shared sibling
+//    map (/assets/me-siblings.js) declares, "# place" for the URL's fragment. P[0] is the me:// scheme: drawn as the
+//    root it points to (.me for /.me/) unless the next segment already is it. Host left out on phones; long paths "…".
+function useMeSiblings() {
+  const f = React.useState(0)[1];
+  React.useEffect(() => { if (window.MeSiblings) return undefined; const on = () => f((n) => n + 1); addEventListener("me-siblings", on);
+    if (!document.getElementById("me-siblings")) { const s = document.createElement("script"); s.id = "me-siblings"; s.src = "/assets/me-siblings.js?v=5"; document.head.appendChild(s); }
+    return () => removeEventListener("me-siblings", on); }, []);
+}
+function useHash() {
+  const [x, set] = React.useState(location.hash);
+  React.useEffect(() => { const on = () => set(location.hash); addEventListener("hashchange", on); return () => removeEventListener("hashchange", on); }, []);
+  return x;
+}
+function MeAddress({ P }) {
+  useMeSiblings(); const hash = useHash();
+  const parts = [], at = [];   // at[k]: the (path, index) the sibling map knows part k by
+  P.forEach((s, i) => {
+    if (/:\/\/$/.test(s.text)) { const r = /\/\.me\/?$/.test(s.href || "") ? ".me" : "";
+      if (r && !(P[i + 1] && P[i + 1].text === r)) { parts.push({ text: r, href: s.href, title: s.title }); at.push([[{ text: r, href: s.href }], 0]); }
+      return; }
+    // the site's own root (neurons.me -> https://neurons-me.github.io/) is the host itself: drawn once, as the root
+      if (s.href && /^(https:\/\/neurons-me\.github\.io)?\/$/.test(s.href)) return;
+      parts.push({ text: s.text, href: s.href || null, title: s.title }); at.push([P, i]);
+  });
+  let frag = hash.replace(/^#/, ""); try { frag = decodeURIComponent(frag); } catch (e) { /* keep it as written */ }
+  if (frag) parts.push({ text: frag, fragment: true, title: "#" + frag });
+  const levelOf = (k) => { const M = window.MeSiblings, a = at[k]; if (!M || !a) return null;
+      // .me written as a page of its own (the .me landing) is the same level as .me reached through me://
+      const items = M.list(a[0], a[1]) || (parts[k] && parts[k].text === ".me" ? M.list([{ text: ".me", href: "https://neurons-me.github.io/.me/" }], 0) : null);
+      return items && items.length ? items : null; };
+  return h(G.Address, { root: { kind: "host", text: "neurons-me.github.io", href: "https://neurons-me.github.io/", title: "neurons-me.github.io" }, parts, levelOf, hideRootBelow: "md", title: location.href });
+}
 function TopBar(p) {
   const seg = (s, i) => [i > 0 && !PATH_SEGMENTS[i - 1].text.endsWith("://") ? h(Box, { component: "span", key: `sep${i}`, sx: { color: "text.disabled", mx: .15 } }, "/") : null,
     s.href ? h(Link, { key: s.text, href: s.href, underline: "hover", title: s.title, sx: { color: "primary.main", fontFamily: MONO, fontSize: { xs: 11, sm: 13 } } }, s.text)
       : h(Box, { component: "span", key: s.text, "aria-current": "page", sx: { color: "text.primary", fontFamily: MONO, fontSize: { xs: 11, sm: 13 }, fontWeight: 600 } }, s.text), h(SibSlot, { key: "sib" + i, path: PATH_SEGMENTS, i: i })];
   return h(Box, { component: "header", "data-gui-node-id": p["data-gui-node-id"], sx: { position: "sticky", top: 0, zIndex: 100, display: "flex", alignItems: "center", gap: { xs: .25, sm: 1.25 }, px: { xs: .75, sm: 2.5 }, minHeight: 48, borderBottom: 1, borderColor: "divider", bgcolor: "background.paper" } },
     h(Link, { href: "https://neurons-me.github.io/", title: "neurons.me", underline: "none", sx: { display: "inline-flex", lineHeight: 0, flexShrink: 0 } }, h("img", { src: LOGO, alt: "neurons.me", width: 28, height: 28, style: { display: "block", objectFit: "contain" } })),
-    h(Box, { component: "nav", "aria-label": "me path", sx: { display: "inline-flex", alignItems: "center", minWidth: 0, overflowX: "auto", whiteSpace: "nowrap", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } } }, ...PATH_SEGMENTS.flatMap(seg)),
+    G.Address ? h(Box, { component: "nav", "aria-label": "me path", sx: { display: "flex", alignItems: "center", minWidth: 0 } }, h(MeAddress, { P: PATH_SEGMENTS })) : h(Box, { component: "nav", "aria-label": "me path", sx: { display: "inline-flex", alignItems: "center", minWidth: 0, overflowX: "auto", whiteSpace: "nowrap", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } } }, ...PATH_SEGMENTS.flatMap(seg)),
     h(Box, { sx: { ml: "auto", display: "inline-flex", alignItems: "center", gap: { xs: .25, sm: 1.25 }, flexShrink: 0 } },
       h(TopSearch),
       h(Box, { "data-gui-inspector-control": "true", sx: { display: "inline-flex", alignItems: "center", gap: .25 } }, h(ThemePicker), h(ModeToggle), h(SettingsMenu))));

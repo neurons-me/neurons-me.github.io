@@ -4,7 +4,7 @@
 // The Jekyll theme layout writes the same tags statically instead (see neurons-me/_includes/docs-gui-head.html).
 (function () {
   if (window.__docsGuiLoader) return; window.__docsGuiLoader = true;
-  var V = "7"; // bump with docs-gui.js/css releases (GitHub Pages caches for 10 min)
+  var V = "8"; // bump with docs-gui.js/css releases (GitHub Pages caches for 10 min)
   var HOST = "https://neurons-me.github.io";
   window.__thisGuiThemeScope = window.__thisGuiThemeScope || { scopeId: "neurons-index-gui", themeModeKey: "neurons-index-gui.themeMode", themeIdKey: "neurons-index-gui.themeId" };
   var head = document.head;
@@ -12,11 +12,11 @@
   var JS = [
     ["https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js", "sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"],
     ["https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js", "sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"],
-    ["https://cdn.jsdelivr.net/npm/this.gui@4.5.4/dist/this.gui.umd.js", "sha384-ut5bbYpF0LeBQ8qx5EaeTN55iJsWoWS5N2pRh7EyIpyCQ5mAHjvJQ6WP/BM7Rau9"],
+    ["https://cdn.jsdelivr.net/npm/this.gui@4.5.6/dist/this.gui.umd.js", "sha384-cVgTIp8mIGyaLg5SrPcOTQd8DZHjhkKxcrUW7/4pEsFKhqVYPQ8fjx2xQM21P19K"],
     [HOST + "/assets/docs-gui.js?v=" + V, null],
   ];
   css(HOST + "/assets/docs-gui.css?v=" + V);
-  css("https://cdn.jsdelivr.net/npm/this.gui@4.5.4/dist/material-symbols.css", "sha384-dvUfVVY6nb2ef6F+dRTsSozZpefoOvMox4Ay4fQP86bSU+6yHovoYYKaRtwS+mca");
+  css("https://cdn.jsdelivr.net/npm/this.gui@4.5.6/dist/material-symbols.css", "sha384-dvUfVVY6nb2ef6F+dRTsSozZpefoOvMox4Ay4fQP86bSU+6yHovoYYKaRtwS+mca");
   (function next(i) { // in order; a failed CDN script stops the chain and the generator's own UI stays
     if (i >= JS.length) return;
     var s = document.createElement("script"); s.src = JS[i][0]; s.async = false;

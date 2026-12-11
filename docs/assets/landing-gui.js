@@ -1,4 +1,4 @@
-// .GUI (this.gui@4.5.4) for the hand-written landings (/robots/, /smart-cities/). Loaded by their index.html.
+// .GUI (this.gui@4.5.6) for the hand-written landings (/robots/, /smart-cities/). Loaded by their index.html.
 // The page's own static markup (#static-landing) is the single source of text, links and images: this script
 // reads it, renders the same content through GUI.mount (registry Card/Box/Typography/Link/Chip + a page-local
 // topbar like ContextLab's: me:// path, Docs, GitHub, theme picker, light/dark, gear with Inspector + Grid Layout),
@@ -139,6 +139,40 @@
   }
   // me:// sibling switcher: ▾ after a path segment lists the pages at the same level (shared map + menu: /assets/me-siblings.js, loaded on demand)
   function SibSlot(p) { var f = React.useState(0)[1]; React.useEffect(function () { if (window.MeSiblings) return; var on = function () { f(1); }; addEventListener("me-siblings", on); if (!document.getElementById("me-siblings")) { var s = document.createElement("script"); s.id = "me-siblings"; s.src = "/assets/me-siblings.js?v=4"; document.head.appendChild(s); } return function () { removeEventListener("me-siblings", on); }; }, []); return window.MeSiblings ? window.MeSiblings.node(p.path, p.i) : null; }
+  // ── where you are, as ONE .GUI component: GUI.Address (this.gui >= 4.5.6; the same one the .me pages use). The host
+  //    and the path read as the URL (neurons-me.github.io / robots / ContextLab), a ▾ on every level the shared sibling
+  //    map (/assets/me-siblings.js) declares, "# place" for the URL's fragment. P[0] is the me:// scheme: drawn as the
+  //    root it points to (.me for /.me/) unless the next segment already is it. Host left out on phones; long paths "…".
+  function useMeSiblings() {
+    const f = React.useState(0)[1];
+    React.useEffect(() => { if (window.MeSiblings) return undefined; const on = () => f((n) => n + 1); addEventListener("me-siblings", on);
+      if (!document.getElementById("me-siblings")) { const s = document.createElement("script"); s.id = "me-siblings"; s.src = "/assets/me-siblings.js?v=5"; document.head.appendChild(s); }
+      return () => removeEventListener("me-siblings", on); }, []);
+  }
+  function useHash() {
+    const [x, set] = React.useState(location.hash);
+    React.useEffect(() => { const on = () => set(location.hash); addEventListener("hashchange", on); return () => removeEventListener("hashchange", on); }, []);
+    return x;
+  }
+  function MeAddress({ P }) {
+    useMeSiblings(); const hash = useHash();
+    const parts = [], at = [];   // at[k]: the (path, index) the sibling map knows part k by
+    P.forEach((s, i) => {
+      if (/:\/\/$/.test(s.text)) { const r = /\/\.me\/?$/.test(s.href || "") ? ".me" : "";
+        if (r && !(P[i + 1] && P[i + 1].text === r)) { parts.push({ text: r, href: s.href, title: s.title }); at.push([[{ text: r, href: s.href }], 0]); }
+        return; }
+      // the site's own root (neurons.me -> https://neurons-me.github.io/) is the host itself: drawn once, as the root
+      if (s.href && /^(https:\/\/neurons-me\.github\.io)?\/$/.test(s.href)) return;
+      parts.push({ text: s.text, href: s.href || null, title: s.title }); at.push([P, i]);
+    });
+    let frag = hash.replace(/^#/, ""); try { frag = decodeURIComponent(frag); } catch (e) { /* keep it as written */ }
+    if (frag) parts.push({ text: frag, fragment: true, title: "#" + frag });
+    const levelOf = (k) => { const M = window.MeSiblings, a = at[k]; if (!M || !a) return null;
+      // .me written as a page of its own (the .me landing) is the same level as .me reached through me://
+      const items = M.list(a[0], a[1]) || (parts[k] && parts[k].text === ".me" ? M.list([{ text: ".me", href: "https://neurons-me.github.io/.me/" }], 0) : null);
+      return items && items.length ? items : null; };
+    return h(G.Address, { root: { kind: "host", text: "neurons-me.github.io", href: "https://neurons-me.github.io/", title: "neurons-me.github.io" }, parts, levelOf, hideRootBelow: "md", title: location.href });
+  }
   function LandingTopBar(p) {
     // The bar shows the real path (`/.me/Demos/SmartCities`), not the scheme: `me://` stays in the data (the sibling
     // menus read its href) and is drawn as the leading `/`, then the root it points to (`.me` for /.me/) unless the next
@@ -153,7 +187,7 @@
         : h(Box, { component: "span", key: s.text, "aria-current": "page", sx: { color: "text.primary", fontFamily: MONO, fontSize: { xs: 12, sm: 13 }, fontWeight: 600 } }, s.text), h(SibSlot, { key: "sib" + i, path: page.path, i: i })];
     return h(Box, { component: "nav", "aria-label": "me path", "data-gui-node-id": p["data-gui-node-id"], sx: { position: "sticky", top: 0, zIndex: 100, display: "flex", alignItems: "center", gap: { xs: .5, sm: 1.25 }, px: { xs: .75, sm: 2.5 }, minHeight: 48, borderBottom: 1, borderColor: "divider", bgcolor: "background.paper" } },
       h(Link, { href: "https://neurons-me.github.io/", title: "neurons.me", underline: "none", sx: { display: "inline-flex", lineHeight: 0, flexShrink: 0 } }, h("img", { src: LOGO, alt: "neurons.me", width: 28, height: 28, style: { display: "block", objectFit: "contain" } })),
-      h(Box, { sx: { display: "inline-flex", alignItems: "center", minWidth: 0, overflowX: "auto", whiteSpace: "nowrap", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } } }, ...page.path.flatMap(seg)),
+      G.Address ? h(Box, { sx: { display: "flex", alignItems: "center", minWidth: 0 } }, h(MeAddress, { P: page.path })) : h(Box, { sx: { display: "inline-flex", alignItems: "center", minWidth: 0, overflowX: "auto", whiteSpace: "nowrap", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } } }, ...page.path.flatMap(seg)),
       h(Box, { sx: { ml: "auto", display: "inline-flex", alignItems: "center", gap: { xs: .25, sm: 1.25 }, flexShrink: 0 } },
         h(TopSearch),
         page.docs && h(Link, { href: page.docs, underline: "hover", sx: { fontFamily: MONO, fontSize: 12, color: "text.secondary" } }, "Docs"),
