@@ -173,7 +173,39 @@
       return items && items.length ? items : null; };
     return h(G.Address, { root: { kind: "host", text: "neurons-me.github.io", href: "https://neurons-me.github.io/", title: "neurons-me.github.io" }, parts, levelOf, hideRootBelow: "md", title: location.href });
   }
+  // ── QR.me in the bar, as on /.me/ (GUI.CleakerMark, this.gui >= 4.5.1): the person's QR and Cleaker's own panel.
+  //    Ported from /.me/assets/landing-gui/landing-gui.js so every topbar shows the same QR.me.
+  const INK = { brandStart: "5px", brandEnd: "0px", qr: "-7px" };
+  const CLEAKER_NS = "cleaker.me", SITE = "neurons-me.github.io", POSITION = CLEAKER_NS + " @ " + SITE;
+  const readCorner = () => G.readQrMePosition ? G.readQrMePosition(undefined, "top-right") : "top-right";
+  const writeCorner = (c) => { if (G.writeQrMePosition) G.writeQrMePosition(c); };
+  function useNarrow() {
+    const q = "(max-width: 599px)", [n, setN] = React.useState(() => window.matchMedia(q).matches);
+    React.useEffect(() => { const mq = window.matchMedia(q), on = () => setN(mq.matches); mq.addEventListener ? mq.addEventListener("change", on) : mq.addListener(on); return () => { mq.removeEventListener ? mq.removeEventListener("change", on) : mq.removeListener(on); }; }, []);
+    return n;
+  }
+  function placeMarksFor(corner, narrow) {
+    if (typeof G.placeMarks !== "function" || !G.CleakerMark) return null;
+    const m = G.placeMarks({ identity: corner, bars: { top: true, left: false }, narrow, brand: true });
+    const ok = (s) => s === "top.start" || s === "top.end";
+    return ok(m.identity) && ok(m.brand) && m.identity !== m.brand ? m : { identity: "top.end", brand: "top.start" };
+  }
+  function BrandMark({ narrow }) {
+    const mark = G.SiteBrand ? h(G.SiteBrand, { label: "neurons.me", logo: LOGO, href: "https://neurons-me.github.io/", showLabel: false, favicon: false, compact: true })
+      : h(Link, { href: "https://neurons-me.github.io/", title: "neurons.me", underline: "none", sx: { display: "inline-flex", lineHeight: 0 } }, h("img", { src: LOGO, alt: "neurons.me", width: 28, height: 28, style: { display: "block", objectFit: "contain" } }));
+    return h(Box, { "data-gui-node-id": "GUI.window.layout.marks.brand", title: POSITION, sx: { display: "inline-flex", alignItems: "center", flexShrink: 0, lineHeight: 0, mr: { xs: "10px", sm: "5px" } } }, mark);
+  }
+  function QrMark({ corner, setCorner, slot }) {
+    return h(G.CleakerMark, { namespace: CLEAKER_NS, corner, slot, brand: { label: "neurons.me" },
+      onMoveTo: (c) => { writeCorner(c); setCorner(c); } });
+  }
   function LandingTopBar(p) {
+    const narrow = useNarrow(), [corner, setCorner] = React.useState(readCorner), marks = placeMarksFor(corner, narrow);
+    const brandEl = h(BrandMark, { key: "brand", narrow }), qrEl = marks ? h(QrMark, { key: "qr", corner, setCorner, slot: marks.identity }) : null;
+    const at = (slot) => [marks && marks.brand === slot ? brandEl : null, marks && marks.identity === slot ? qrEl : null];
+    const edge = (el, side) => el && h(Box, { key: "edge-" + side, sx: { display: "inline-flex", flexShrink: 0, [side === "start" ? "ml" : "mr"]: el === brandEl ? (side === "start" ? INK.brandStart : INK.brandEnd) : INK.qr } }, el);
+    const S0 = marks ? at("top.start") : [brandEl], E0 = marks ? at("top.end") : [];
+    const start = [edge(S0[0] || S0[1], "start")], end = [E0[0], E0[1] ? edge(E0[1], "end") : null];
     // The bar shows the real path (`/.me/Demos/SmartCities`), not the scheme: `me://` stays in the data (the sibling
     // menus read its href) and is drawn as the leading `/`, then the root it points to (`.me` for /.me/) unless the next
     // segment already is it. Same rule as /.me/assets/landing-gui/landing-gui.js.
@@ -185,14 +217,18 @@
       : [i > 0 && !(scheme(i - 1) && !(rootOf(PP[i - 1]) && PP[i].text !== rootOf(PP[i - 1]))) ? h(Box, { component: "span", key: `sep${i}`, sx: { color: "text.disabled", mx: .15 } }, "/") : null,
       s.href ? h(Link, { key: s.text, href: s.href, underline: "hover", title: s.title, sx: { color: "primary.main", fontFamily: MONO, fontSize: { xs: 12, sm: 13 } } }, s.text)
         : h(Box, { component: "span", key: s.text, "aria-current": "page", sx: { color: "text.primary", fontFamily: MONO, fontSize: { xs: 12, sm: 13 }, fontWeight: 600 } }, s.text), h(SibSlot, { key: "sib" + i, path: page.path, i: i })];
-    return h(Box, { component: "nav", "aria-label": "me path", "data-gui-node-id": p["data-gui-node-id"], sx: { position: "sticky", top: 0, zIndex: 100, display: "flex", alignItems: "center", gap: { xs: .5, sm: 1.25 }, px: { xs: .75, sm: 2.5 }, minHeight: 48, borderBottom: 1, borderColor: "divider", bgcolor: "background.paper" } },
-      h(Link, { href: "https://neurons-me.github.io/", title: "neurons.me", underline: "none", sx: { display: "inline-flex", lineHeight: 0, flexShrink: 0 } }, h("img", { src: LOGO, alt: "neurons.me", width: 28, height: 28, style: { display: "block", objectFit: "contain" } })),
+    return h(Box, { component: "nav", "aria-label": "me path", "data-gui-node-id": p["data-gui-node-id"], sx: { position: "sticky", top: 0, zIndex: 100, display: "flex", alignItems: "center", gap: { xs: .5, sm: 1.25 }, pl: { xs: .75, sm: 2.5 }, pr: { xs: "7px", sm: 2.5 }, minHeight: 48, borderBottom: 1, borderColor: "divider", bgcolor: "background.paper" } },
+      ...start.filter(Boolean),
       G.Address ? h(Box, { sx: { display: "flex", alignItems: "center", minWidth: 0 } }, h(MeAddress, { P: page.path })) : h(Box, { sx: { display: "inline-flex", alignItems: "center", minWidth: 0, overflowX: "auto", whiteSpace: "nowrap", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } } }, ...page.path.flatMap(seg)),
       h(Box, { sx: { ml: "auto", display: "inline-flex", alignItems: "center", gap: { xs: .25, sm: 1.25 }, flexShrink: 0 } },
+    // a brand at the far end sits before the author's own elements; the QR is the last thing in the bar
+    end[0],
         h(TopSearch),
         page.docs && h(Link, { href: page.docs, underline: "hover", sx: { fontFamily: MONO, fontSize: 12, color: "text.secondary" } }, "Docs"),
         page.github && h(Link, { href: page.github, underline: "none", target: "_blank", rel: "noopener", title: "GitHub · neurons-me/.me", "aria-label": "GitHub", sx: { display: "inline-flex", lineHeight: 0, color: "text.secondary", "&:hover": { color: "text.primary" } } }, h(Ico, { kind: "github", size: 18 })),
-        h(Box, { "data-gui-inspector-control": "true", sx: { display: "inline-flex", alignItems: "center", gap: .25 } }, h(ThemePicker), h(ModeToggle), h(SettingsMenu))));
+        // theme, light/dark, inspector and grid live in the QR.me panel (QR settings); the bar keeps them only without CleakerMark
+    !qrEl && h(Box, { "data-gui-inspector-control": "true", sx: { display: "inline-flex", alignItems: "center", gap: .25 } }, h(ThemePicker), h(ModeToggle), h(SettingsMenu)),
+    end[1]));
   }
 
 
