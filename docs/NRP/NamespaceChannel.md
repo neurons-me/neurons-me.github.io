@@ -54,7 +54,7 @@ Opaque server-assigned identifier. Must be echoed in `data` messages when the se
 
 ### `audience`
 
-The participants who share this channel, as resolved by the NRP server from the expression's algebra. For `jabellae + alex`, the audience is both namespaces. The server determines this from kernel state — not from the client's AST.
+The participants who share this channel, as resolved by the NRP server from the expression's algebra. For `lucia + alex`, the audience is both namespaces. The server determines this from kernel state — not from the client's AST.
 
 ### `capabilities`
 
@@ -62,7 +62,7 @@ Operations the resolved namespace advertises — e.g. `['read', 'stream', 'write
 
 ### `surface`
 
-The overlay surface from the `@` operator. For `jabellae @ wikipedia.com`, surface is `wikipedia.com`. The Beatle channel runs over this surface context.
+The overlay surface from the `@` operator. For `lucia @ wikipedia.com`, surface is `wikipedia.com`. The Beatle channel runs over this surface context.
 
 ### `disclosure`
 

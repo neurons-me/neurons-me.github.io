@@ -50,7 +50,7 @@ The NRP defines how a `me://` URI is resolved from a symbolic address into a con
 The canonical user-facing address is semantic:
 
 ```txt
-me://jabellae.cleaker.me/photos/iphone
+me://lucia.cleaker.me/photos/iphone
 ```
 
 The user names meaning. The system chooses execution.
@@ -63,7 +63,7 @@ It is the protocol that closes the gap between:
   These two layers are separate concerns, implemented separately, but always composed in that order:
 
 ```
-me://jabellae.cleaker.me/photos/iphone
+me://lucia.cleaker.me/photos/iphone
          │                         │
     topological                 semantic
     (find namespace,            (resolve the
@@ -75,10 +75,10 @@ monads are invisible execution routes. A user does not need to know which monad 
 Technical selectors may still force or constrain execution for diagnostics, debugging, or advanced routing:
 
 ```txt
-me://jabellae.cleaker.me[monadlisa]/photos/iphone
+me://lucia.cleaker.me[monadlisa]/photos/iphone
 ```
 
-This still targets the same semantic path, `jabellae.cleaker.me/photos/iphone`. The selector changes execution, not meaning.
+This still targets the same semantic path, `lucia.cleaker.me/photos/iphone`. The selector changes execution, not meaning.
 
 The **NRP** specifies the topological layer. The semantic layer is already specified by `this.me`.
 *Meaning lives in the namespace. Execution lives in the mesh.*
@@ -93,7 +93,7 @@ The *physical host* is not the identity.
 The **monad** is the active execution agent.
 
 ```txt
-jabellae.cleaker.me              -> namespace
+lucia.cleaker.me              -> namespace
 monadlisa@127.0.0.1:8161         -> monad instance + endpoint
 http://127.0.0.1:8161            -> transport only
 ```
@@ -104,20 +104,20 @@ The **namespace** path is the meaning. The user thinks in semantics. The system 
 The default form is:
 
 ```txt
-me://jabellae.cleaker.me/profile
+me://lucia.cleaker.me/profile
 ```
 
 An explicit **monad** selector is only a technical route override:
 
 ```txt
-me://jabellae.cleaker.me[monadlisa]/profile
-me://jabellae.cleaker.me[monadluis]/profile
+me://lucia.cleaker.me[monadlisa]/profile
+me://lucia.cleaker.me[monadluis]/profile
 ```
 
 Both point at the same semantic node:
 
 ```txt
-jabellae.cleaker.me/profile
+lucia.cleaker.me/profile
 ```
 
 **The selector only changes the execution route:** which **monad** is asked, with which freshness, budget, authority, capabilities, and operational state. If both monads are authorized and synchronized, their answers must converge.
@@ -127,7 +127,7 @@ No selector is the canonical public form. The resolver may internally use one **
 ---
 
 ## 1. Definitions
-**Namespace** — A named semantic domain. Represented as a human-readable label (e.g., `jabellae.cleaker.me`). A namespace is owned by whoever holds its root key material. There is no central authority that grants or revokes a namespace.
+**Namespace** — A named semantic domain. Represented as a human-readable label (e.g., `lucia.cleaker.me`). A namespace is owned by whoever holds its root key material. There is no central authority that grants or revokes a namespace.
 
 **monad** — A physical or logical runtime agent that can hold or reach a `.me` kernel instance and participate in the mesh. A monad can run on a laptop, phone, VM, server process, browser tab, or any other host, but the host is only placement metadata. The monad is the execution agent.
 
@@ -252,9 +252,9 @@ me.monad["_"]("namespace_key");
 // For each known monad:
 me.monad[monad_id].name("monadlisa");
 me.monad[monad_id].endpoint("encrypted_endpoint_descriptor");
-me.monad[monad_id].namespace("jabellae.cleaker.me");
+me.monad[monad_id].namespace("lucia.cleaker.me");
 me.monad[monad_id].status("online");
-me.monad[monad_id].activated_by("jabellae.cleaker.me");
+me.monad[monad_id].activated_by("lucia.cleaker.me");
 me.monad[monad_id].budget.cpu(0.25);
 me.monad[monad_id].capabilities(["filesystem", "camera"]);
 me.monad[monad_id].placement.provider("netget");
@@ -269,7 +269,7 @@ The index is stored locally on every authorized monad that holds the namespace k
 The `endpoint_descriptor` field is doubly encrypted: first under the namespace key (so only namespace members can read it), and second it may use an ephemeral monad key for transport security. The endpoint is volatile and may change. The `monad_id` is stable.
 
 ### 3.3 Reading from the monad index
-A monad resolves `me://jabellae.cleaker.me[monadlisa]/some.path` as follows:
+A monad resolves `me://lucia.cleaker.me[monadlisa]/some.path` as follows:
 
 ```
 1. Compute: target_id = HMAC-SHA256(namespace_key, "monad:monadlisa")
@@ -301,7 +301,7 @@ claim_payload = base64url(nonce + expiry + claim_token)
 The claim payload is encoded into the URI:
 
 ```
-me://jabellae.cleaker.me[claim:CLAIM_PAYLOAD]/new-monad
+me://lucia.cleaker.me[claim:CLAIM_PAYLOAD]/new-monad
 ```
 
 And optionally rendered as a QR code for physical proximity pairing (already implemented in Cleaker).
@@ -349,7 +349,7 @@ The canonical `me://` URI names a semantic path. monads are selected internally 
 ### 5.0 No selector — canonical semantic resolution
 
 ```
-me://jabellae.cleaker.me/wallet.balance
+me://lucia.cleaker.me/wallet.balance
 ```
 
 When no selector is present, resolution is **semantic-first**. This is the public form applications and users should prefer.
@@ -362,14 +362,14 @@ The resolver starts from the current/local monad and may then resolve intelligen
 - the Total monad synthesis
 - NetGet endpoint placement
 
-All of those are execution details. They must not change the meaning of `jabellae.cleaker.me/wallet.balance`.
+All of those are execution details. They must not change the meaning of `lucia.cleaker.me/wallet.balance`.
 
 The default resolver is free to use synthesis, routing intelligence, endpoint placement, or any internal strategy without exposing it to the user.
 
 ### 5.1 `[current]` — technical local override
 
 ```
-me://jabellae.cleaker.me[current]/profile.name
+me://lucia.cleaker.me[current]/profile.name
 // or equivalently:
 me://profile.name
 ```
@@ -379,7 +379,7 @@ Forces resolution on the monad receiving the request. No topological resolution 
 ### 5.2 `[monad-name]` — technical monad route override
 
 ```
-me://jabellae.cleaker.me[monadlisa]/profile
+me://lucia.cleaker.me[monadlisa]/profile
 ```
 
 1. Derive `target_id = HMAC-SHA256(namespace_key, "monad:monadlisa")`
@@ -393,14 +393,14 @@ This is for diagnostics, debugging, replay, or advanced routing. It changes exec
 These two URIs identify the same semantic target:
 
 ```
-me://jabellae.cleaker.me[monadlisa]/profile
-me://jabellae.cleaker.me[monadluis]/profile
+me://lucia.cleaker.me[monadlisa]/profile
+me://lucia.cleaker.me[monadluis]/profile
 ```
 
 Both target:
 
 ```
-jabellae.cleaker.me/profile
+lucia.cleaker.me/profile
 ```
 
 The selector only decides which monad is asked.
@@ -408,7 +408,7 @@ The selector only decides which monad is asked.
 ### 5.3 `[monad-a,monad-b]` — technical monad set override
 
 ```
-me://jabellae.cleaker.me[monadlisa,worker-a]/tasks/next
+me://lucia.cleaker.me[monadlisa,worker-a]/tasks/next
 ```
 
 An explicit set selector constrains execution to a bounded group of monads. The mesh may compare hashes, require quorum, or use another policy, but it must still resolve the same namespace/path target. Reads should prefer one coherent disclosure envelope unless the caller explicitly requests a multi-response diagnostic.
@@ -416,9 +416,9 @@ An explicit set selector constrains execution to a bounded group of monads. The 
 ### 5.4 Mesh control plane is a path, not a selector
 
 ```
-me://jabellae.cleaker.me/.mesh/monads
-me://jabellae.cleaker.me/.mesh/monads/monadlisa/status
-me://jabellae.cleaker.me/.mesh/monads/monadlisa/endpoint
+me://lucia.cleaker.me/.mesh/monads
+me://lucia.cleaker.me/.mesh/monads/monadlisa/status
+me://lucia.cleaker.me/.mesh/monads/monadlisa/endpoint
 ```
 
 monad registry, budget, placement, capability, and endpoint data live in the namespace tree as control paths. They are not selector semantics.
@@ -436,7 +436,7 @@ The `.mesh` branch is sensitive and should be treated as a secret/control space 
 ### 5.5 `[]` — compatibility alias for default synthesis
 
 ```
-me://jabellae.cleaker.me[]/profile
+me://lucia.cleaker.me[]/profile
 ```
 
 `[]` may be accepted as a compatibility or diagnostic spelling of default synthesis, but it is not the canonical user-facing form.
@@ -444,8 +444,8 @@ me://jabellae.cleaker.me[]/profile
 These should resolve to the same semantic target:
 
 ```
-me://jabellae.cleaker.me/profile
-me://jabellae.cleaker.me[]/profile
+me://lucia.cleaker.me/profile
+me://lucia.cleaker.me[]/profile
 ```
 
 The preferred public form is `namespace/path`.
@@ -453,7 +453,7 @@ The preferred public form is `namespace/path`.
 ### 5.6 `[claim:token]` — pairing handshake
 
 ```
-me://jabellae.cleaker.me[claim:CLAIM_PAYLOAD]/new-monad
+me://lucia.cleaker.me[claim:CLAIM_PAYLOAD]/new-monad
 ```
 
 Triggers the claim ceremony (Section 4). Does not proceed to semantic resolution — the claim selector is a control-plane operation, not a data-plane operation.
@@ -461,7 +461,7 @@ Triggers the claim ceremony (Section 4). Does not proceed to semantic resolution
 ### 5.7 `[surface:name]` — compatibility selector
 
 ```
-me://jabellae.cleaker.me[surface:iphone]/runtime/battery
+me://lucia.cleaker.me[surface:iphone]/runtime/battery
 ```
 
 `[surface:name]` is a compatibility selector from earlier drafts. New implementations should model runtime agents as monads and prefer `[monad-name]`. A compatibility layer may map `[surface:name]` to a monad selector or derive the old `surface_id`.

@@ -209,14 +209,14 @@
       h(G.Box, { key: "settings", sx: { display: "inline-flex" } }, h(SettingsMenu)));
   }
   // The .me card's mark: the real .GUI identity monad (GUI.Widgets.Monad, the Storybook story
-  // All.This/monad.ai/monad.ai → Identity: variant "identity", kind "me", seed "jabellae"), contained in the card's
+  // All.This/monad.ai/monad.ai → Identity: variant "identity", kind "me", seed "lucia"), contained in the card's
   // icon box instead of floating. Its hover QR tooltip is hidden here (the card is a link), and the box isolates
   // its z-index 1400 so menus stay on top. Without the widget (older bundle) the .me logo stays.
   function MeMonad(p) {
     const { fallback } = p;
     const Monad = (G.Widgets && G.Widgets.Monad) || G.Monad;
     const st = useMeStore();
-    const seedOf = st.held ? st.held.hash : "jabellae";
+    const seedOf = st.held ? st.held.hash : "lucia";
     const q = "(max-width:480px)", [small, setSmall] = React.useState(() => window.matchMedia(q).matches);
     React.useEffect(() => { const m = window.matchMedia(q), on = () => setSmall(m.matches); m.addEventListener("change", on); return () => m.removeEventListener("change", on); }, []);
     if (!Monad) return h(ThemedImg, { ...fallback, ...nodeAttrs(p) });

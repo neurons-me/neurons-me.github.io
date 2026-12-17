@@ -143,7 +143,7 @@ This is the local-network entry point for the namespace. No DNS, no internet req
 
 | Property | Value |
 |---|---|
-| Example | `jabellae.my-laptop.local` |
+| Example | `lucia.my-laptop.local` |
 | Handled by | `nrp_handle.lua` → NRP handle lookup → monad |
 | Resolved via | Handle registry on the gateway |
 | Surface | Monad owning that handle |
@@ -185,7 +185,7 @@ When a domain is registered in the routing table and DNS points to this IP, the 
 
 | Property | Value |
 |---|---|
-| Example | `netget.site`, `jabellae.me` |
+| Example | `netget.site`, `lucia.me` |
 | Requires | DNS A record → public IP |
 | Handled by | `surface_proxy.lua` → routing table |
 | Surface | Monad registered for that domain |

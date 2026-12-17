@@ -16,7 +16,7 @@ canonical: https://neurons-me.github.io/NRP/Beatle.html
 
 > **Beatle is the URL bar of the namespace mesh.**
 
-Instead of navigating to `https://wikipedia.com`, you open a channel to `me://jabellae`. The two channels coexist — the browser's HTTP connection and the Beatle WebSocket run in parallel.
+Instead of navigating to `https://wikipedia.com`, you open a channel to `me://lucia`. The two channels coexist — the browser's HTTP connection and the Beatle WebSocket run in parallel.
 
 Lives at: `packages/GUI/Typescript/src/gui/All.This/NRP/Beatle/`
 
@@ -27,7 +27,7 @@ Lives at: `packages/GUI/Typescript/src/gui/All.This/NRP/Beatle/`
 ```txt
 Browser HTTP channel        Beatle NRP channel
 ────────────────────        ──────────────────
-https://wikipedia.com  ←→  me://jabellae + alex
+https://wikipedia.com  ←→  me://lucia + alex
 stateless, one direction    bidirectional, namespace-resolved
 URL driven                  me:// expression driven
 ```
@@ -84,7 +84,7 @@ const { channel, open, send, disconnect } = useBeatle(nrpEndpoint?, onMessage?);
 The single entry point. Triggers the full sequence: parse → connect → resolve.
 
 ```ts
-open('jabellae + alex @ wikipedia.com');
+open('lucia + alex @ wikipedia.com');
 ```
 
 Blocks if `syntaxValid: false`. Sends `{ type: 'nrp.open', raw, canonical, ast, client }` over the WebSocket on connect.
@@ -138,7 +138,7 @@ After `resolved`, the channel carries:
 `variant='bar'` — full expression input bar:
 
 ```txt
-𓆣 me:// [jabellae + alex                    ] connected  2 endpoints
+𓆣 me:// [lucia + alex                    ] connected  2 endpoints
 ```
 
 `variant='bubble'` — status dot only:

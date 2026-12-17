@@ -93,9 +93,9 @@ me.as(null)("root.child.leaf") // → undefined  (guest bloqueado)
 Cuando NRP sirve un path HTTP:
 
 ```
-GET /@jabellae/wallet          → stealth root → devolver null / origin:"stealth"
-GET /@jabellae/wallet/balance  → depende de si hay key material
-GET /@jabellae/name            → público → devolver valor
+GET /@lucia/wallet          → stealth root → devolver null / origin:"stealth"
+GET /@lucia/wallet/balance  → depende de si hay key material
+GET /@lucia/name            → público → devolver valor
 ```
 
 El servidor NRP nunca debe revelar si `undefined` es "no existe" o "existe pero es stealth" — ambos casos son indistinguibles para un observador sin la clave. Eso es lo que el **Disclosure Model** (Section 6 del NRP doc) formaliza, y lo que todavía falta implementar correctamente en el binding HTTP actual.

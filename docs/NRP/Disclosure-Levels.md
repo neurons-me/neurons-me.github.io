@@ -25,7 +25,7 @@ When an NRP channel resolves, the server returns a `disclosure` level alongside 
 The namespace is readable by anyone. Endpoints are available. No authentication required.
 
 ```txt
-me://jabellae/profile/bio   → disclosure: 'public'
+me://lucia/profile/bio   → disclosure: 'public'
 ```
 
 ### `closed`
@@ -33,7 +33,7 @@ me://jabellae/profile/bio   → disclosure: 'public'
 The namespace exists, but this caller does not have access. The server confirms the namespace is present but withholds the value. `resolved` may be empty or contain limited endpoints.
 
 ```txt
-me://jabellae/wallet/hidden  → disclosure: 'closed'
+me://lucia/wallet/hidden  → disclosure: 'closed'
 (caller is not in the audience)
 ```
 
@@ -42,7 +42,7 @@ me://jabellae/wallet/hidden  → disclosure: 'closed'
 The namespace does not reveal its own existence. The caller receives neither a value nor a confirmation that anything is there. This maps to the `.me` kernel's A0/A2 axioms — a secret scope root returns `undefined`, indistinguishable from an absent path.
 
 ```txt
-me://jabellae/_/vault        → disclosure: 'stealth'
+me://lucia/_/vault        → disclosure: 'stealth'
 (scope root: existence is not confirmed)
 ```
 
@@ -53,7 +53,7 @@ me://jabellae/_/vault        → disclosure: 'stealth'
 Total Monad Synthesis found multiple monad instances claiming authority over the same namespace, with conflicting state or incompatible scoring. The channel is open, but the resolved endpoints may represent different namespace authorities.
 
 ```txt
-me://jabellae               → disclosure: 'contested'
+me://lucia               → disclosure: 'contested'
 (two monads with same namespace, different seeds)
 ```
 

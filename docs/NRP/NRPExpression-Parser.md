@@ -25,10 +25,10 @@ Lives at: `packages/GUI/Typescript/src/gui/All.This/NRP/Beatle/NRPExpression.ts`
 NRP expressions are more than namespace addresses. They are algebraic operations over namespaces — unions, intersections, overlays, complements. The parser turns a raw string into a typed AST before anything is sent over the wire.
 
 ```txt
-"jabellae + alex @ wikipedia.com"
+"lucia + alex @ wikipedia.com"
   ↓
 overlay(
-  union(namespace("jabellae"), namespace("alex")),
+  union(namespace("lucia"), namespace("alex")),
   surface: "wikipedia.com"
 )
 ```
@@ -63,14 +63,14 @@ Operators and their precedence (highest → lowest):
 ## Examples
 
 ```txt
-jabellae
-jabellae + alex
-jabellae ∩ team.acme
-~jabellae
-jabellae + alex @ wikipedia.com
-jabellae @ "https://wikipedia.com/Scarab"
-(jabellae + alex) ∩ team.acme
-~(jabellae + noise)
+lucia
+lucia + alex
+lucia ∩ team.acme
+~lucia
+lucia + alex @ wikipedia.com
+lucia @ "https://wikipedia.com/Scarab"
+(lucia + alex) ∩ team.acme
+~(lucia + noise)
 ```
 
 ---

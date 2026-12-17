@@ -33,7 +33,7 @@ It closes the gap between two layers, always composed in this order:
   material.
 
 <pre>
-me://jabellae.cleaker.me[surface:iphone]/wallet.balance
+me://lucia.cleaker.me[surface:iphone]/wallet.balance
          │                    │                 │
     <span style="color:#f0883e">topological</span>           <span style="color:#f0883e">topological</span>        <span style="color:#48a090">semantic</span>
     (find the             (find which        (resolve the

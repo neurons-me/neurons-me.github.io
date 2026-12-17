@@ -106,7 +106,7 @@ Once the traps are named, the native model is short enough to hold in your head:
 
 | Token | Name | What it structurally does |
 |---|---|---|
-| `@` | Identity | Normalizes and binds an identity claim: `me["@"]("jabellae")` |
+| `@` | Identity | Normalizes and binds an identity claim: `me["@"]("lucia")` |
 | `_` | Secret scope | Marks a path as stealth-rooted; descendants are chunked and encrypted |
 | `~` | Noise reset | Cuts secret-key derivation lineage at a boundary |
 | `__` / `->` | Pointer | Stores `{__ptr: "path"}`; auto-dereferenced only on deeper traversal |
@@ -123,21 +123,21 @@ Each of these is a *recognizer function* over `(path, expression)` — see `isSe
 ```ts
 me.wallets.vancouver.total(0);
 me.wallets.vancouver["="]("per_person", "total / members.count");
-me.wallets.vancouver.paid.jabellae(0);
-me.wallets.vancouver["="]("balance_jabellae", "paid.jabellae - per_person");
+me.wallets.vancouver.paid.lucia(0);
+me.wallets.vancouver["="]("balance_lucia", "paid.lucia - per_person");
 ```
 
-`per_person` and `balance_jabellae` are not application code reacting to a change event you had to wire up. They are entries in the kernel's own `derivations` registry (`derivation.ts: registerDerivation`), each with an extracted list of referenced paths (`extractExpressionRefs`) and a reverse index (`refSubscribers`) mapping each referenced path back to the derived targets that depend on it.
+`per_person` and `balance_lucia` are not application code reacting to a change event you had to wire up. They are entries in the kernel's own `derivations` registry (`derivation.ts: registerDerivation`), each with an extracted list of referenced paths (`extractExpressionRefs`) and a reverse index (`refSubscribers`) mapping each referenced path back to the derived targets that depend on it.
 
 ```ts
-me.wallets.vancouver.paid.jabellae(300);
+me.wallets.vancouver.paid.lucia(300);
 me.wallets.vancouver.total(300);
 ```
 
-Writing `paid.jabellae` calls `invalidateFromPath` (`derivation.ts`), which walks `refSubscribers["wallets.vancouver.paid.jabellae"]`, finds `balance_jabellae` subscribed, and calls `recomputeTarget` — which re-evaluates the expression and commits a *new* memory with operator `"="`. Nothing about `per_person` or `balance_ana` was touched, because nothing referenced `paid.jabellae` except `balance_jabellae`.
+Writing `paid.lucia` calls `invalidateFromPath` (`derivation.ts`), which walks `refSubscribers["wallets.vancouver.paid.lucia"]`, finds `balance_lucia` subscribed, and calls `recomputeTarget` — which re-evaluates the expression and commits a *new* memory with operator `"="`. Nothing about `per_person` or `balance_ana` was touched, because nothing referenced `paid.lucia` except `balance_lucia`.
 
 ```ts
-console.log(me.explain("wallets.vancouver.balance_jabellae"));
+console.log(me.explain("wallets.vancouver.balance_lucia"));
 ```
 
 `explain()` (`derivation.ts`) doesn't return "the value." It returns the expression string, the resolved value of every input it referenced, and — if this read happened inside a recompute wave — `k` (how many nodes actually recomputed) and the ordered list of `recomputed` paths. This is not a debugging add-on bolted onto the kernel; `explain()` reads from the same `derivations` and `lastRecomputeWaveByTarget` structures the runtime uses to do the work in the first place. The trace is not a reconstruction after the fact — it's an inspection of the actual mechanism.

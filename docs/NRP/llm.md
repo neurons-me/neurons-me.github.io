@@ -55,7 +55,7 @@ With Beatle: the browser keeps its HTTP channel. Beatle opens a **second, indepe
 
 ```txt
 Browser:  https://wikipedia.com/Scarab  (public, stateless)
-Beatle:   me://jabellae @ wikipedia.com  (namespaced, bidirectional)
+Beatle:   me://lucia @ wikipedia.com  (namespaced, bidirectional)
 ```
 
 This means Beatle is not a navigation replacement. It is a **second channel** — a namespace session projected over whatever surface you are on.
@@ -139,30 +139,30 @@ Why does this matter? `a ∩ (b + c)` without parentheses becomes `a ∩ b + c`,
 
 ```ts
 // Simple namespace
-"jabellae"
+"lucia"
 
 // Union — channel shared by both
-"jabellae + alex"
+"lucia + alex"
 
 // Intersection — only shared region
-"jabellae ∩ team.acme"
+"lucia ∩ team.acme"
 
 // Complement — everything except
-"~jabellae"
+"~lucia"
 
 // Overlay — namespace session over a surface
-"jabellae @ wikipedia.com"
+"lucia @ wikipedia.com"
 
 // Full URI surface (quoted)
-'jabellae @ "https://wikipedia.com/Scarab"'
+'lucia @ "https://wikipedia.com/Scarab"'
 
 // Compound expression with overlay
-"jabellae + alex @ wikipedia.com"
-// parses as: jabellae + (alex @ wikipedia.com)
-// to overlay the union: "(jabellae + alex) @ wikipedia.com"
+"lucia + alex @ wikipedia.com"
+// parses as: lucia + (alex @ wikipedia.com)
+// to overlay the union: "(lucia + alex) @ wikipedia.com"
 
 // Intersection with overlay
-"jabellae ∩ (team + friends) @ wikipedia.com"
+"lucia ∩ (team + friends) @ wikipedia.com"
 
 // Complement of a union
 "~(public + spam)"
@@ -177,7 +177,7 @@ Why does this matter? `a ∩ (b + c)` without parentheses becomes `a ∩ b + c`,
 // the monad evaluates (supported: device, tag, host, web). A port is a property of a transport (v0.4 draft §3a).
 
 // me:// scheme (Cleaker strips it)
-"me://jabellae.cleaker.me/photos/iphone"
+"me://lucia.cleaker.me/photos/iphone"
 ```
 
 ---
@@ -207,7 +207,7 @@ Why does this matter? `a ∩ (b + c)` without parentheses becomes `a ∩ b + c`,
 - Beatle is **not** a netget widget. It belongs to `All.This/NRP/`, not `All.This/netget/`.
 - `me://` is **not** the kernel DSL. It is the URI scheme for NRP resolution. The kernel has its own proxy API (`me.wallet.balance = 100`).
 - `+` in NRP means **union** (algebraic set union). It is not string concatenation.
-- `~` is **complement**, not negation. `~jabellae` means "the complement of the jabellae namespace" — not "not jabellae".
+- `~` is **complement**, not negation. `~lucia` means "the complement of the lucia namespace" — not "not lucia".
 - The `@` operator has **higher precedence** than `∩` and `+`. `a + b @ surface` = `a + (b @ surface)`.
 - Opening a channel does not require a local monad. Beatle can resolve to any namespace — local, remote, or a friend's monad.
 - A port never changes the namespace: `name.space` and `name.space:8080` are the same namespace over two transports.

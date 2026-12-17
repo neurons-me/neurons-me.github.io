@@ -18,7 +18,7 @@ me://[namespace][selector]/[path]
 
 ### **Namespace**  
 `[a-z0-9._-]+` — Optional.  
-Example: `jabellae.cleaker.me`  
+Example: `lucia.cleaker.me`  
 Represents the canonical identity. If omitted, it defaults to local context.
 
 **Selector**  
@@ -37,25 +37,25 @@ Examples: `profile`, `wallet.balance`, `chat/general`
 ### Official Examples
 
 **Public Profile**  
-`me://jabellae.cleaker.me/profile`
+`me://lucia.cleaker.me/profile`
 
 **Broadcast to all surfaces**  
-`me://jabellae.cleaker.me[]/chat`
+`me://lucia.cleaker.me[]/chat`
 
 **Specific Surface**  
-`me://jabellae.cleaker.me[surface:iphone]/runtime.battery`
+`me://lucia.cleaker.me[surface:iphone]/runtime.battery`
 
 **Claim New Surface**  
-`me://jabellae.cleaker.me[claim:7f3k9p]/new-surface`
+`me://lucia.cleaker.me[claim:7f3k9p]/new-surface`
 
 **Secret-protected Access**  
-`me://secret:my-key@jabellae.cleaker.me/vault/keys`
+`me://secret:my-key@lucia.cleaker.me/vault/keys`
 
 **Local (legacy)**  
 `me://profile.name`
 
 **Namespace only**  
-`me://jabellae.cleaker.me`
+`me://lucia.cleaker.me`
 
 ### Formal Grammar (ABNF)
 

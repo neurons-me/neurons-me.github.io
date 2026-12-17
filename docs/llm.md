@@ -91,9 +91,9 @@ There are **11 axioms** total. The core kernel (A-struct-0 through A9) is produc
 
 **NRP resource examples:**
 ```
-me://jabellae.cleaker.me/profile
-me://jabellae.cleaker.me[surface:iphone]/runtime.battery
-me://jabellae.cleaker.me[]/chat          ← broadcast to all surfaces
+me://lucia.cleaker.me/profile
+me://lucia.cleaker.me[surface:iphone]/runtime.battery
+me://lucia.cleaker.me[]/chat          ← broadcast to all surfaces
 ```
 
 **Daemon command examples:**

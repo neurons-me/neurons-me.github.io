@@ -190,7 +190,7 @@ Three different things travel in strings that look alike. They are not interchan
 
 | It names | Parts | Example | Owned by |
 |---|---|---|---|
-| **NRP target** | namespace, selector, operation, semantic path | `me://jabellae.cleaker.me/photos/iphone` | the `.me` tree |
+| **NRP target** | namespace, selector, operation, semantic path | `me://lucia.cleaker.me/photos/iphone` | the `.me` tree |
 | **Transport address** | scheme, host, port | `http://fulltrailer.my-laptop.local:9901` | the network: where a request goes |
 | **Content surface** | a URL with ITS OWN path | `https://example.com/articles/transport` | that site |
 
@@ -217,7 +217,7 @@ Rules:
    namespace go to the surface's host (R6 decides where a proof may go).
 4. **Namespaces are compared without the port; transports with it.** Verification, a session or a credential obtained through
    one transport is not inherited by another transport of the same namespace.
-5. **`:port:operation` has no written grammar.** `jabellae.cleaker.me:8161:read/profile` is read by the current parsers as an
+5. **`:port:operation` has no written grammar.** `lucia.cleaker.me:8161:read/profile` is read by the current parsers as an
    operation named `8161:read`. That is a limitation of today's parsers, not a decision against writing a port and an operation
    together; the grammar for it is **OPEN (D8)**.
 
@@ -257,13 +257,13 @@ Status — **Agreed.**
 
 ## 4. Worked example: sharing a photo
 
-Actors: `jabellae.cleaker.me` (owner), `jorge.cleaker.me`, `ana.cleaker.me`, and
+Actors: `lucia.cleaker.me` (owner), `jorge.cleaker.me`, `ana.cleaker.me`, and
 a stranger.
 
 1. **Address.** The photo is the Island at
-   `me://jabellae.cleaker.me/photos/iphone/IMG_0412`. Its `T` is whichever of
-   jabellae's monads hold it.
-2. **Declare the audience.** jabellae declares, as data in the tree, that this
+   `me://lucia.cleaker.me/photos/iphone/IMG_0412`. Its `T` is whichever of
+   lucia's monads hold it.
+2. **Declare the audience.** lucia declares, as data in the tree, that this
    path's audience is `{ jorge.cleaker.me, ana.cleaker.me }` — a plain set, so
    OR: either can open it alone. How a path points to its audience is **OPEN
    (D2)**.
@@ -274,14 +274,14 @@ a stranger.
    - jorge resolves it on his channel with his identity → `opened` + photo.
    - ana, same.
    - the stranger → `closed`, the same as for a path that does not exist (R5).
-5. **Capability.** jabellae gives jorge `read` and ana `read + share`. ana can
+5. **Capability.** lucia gives jorge `read` and ana `read + share`. ana can
    re-seal the photo to another audience with a signed operation, and the tree
    records that she did; jorge's attempt is refused by monad. Neither `C` nor
    `A` can stop jorge from copying what he already opened (§1a).
 6. **AND instead of OR.** Declaring `AND(jorge, ana)` means neither can open it
    alone; they must combine their shares, and wherever they combine them sees
    the full key (Audience Algebra, limits of the model).
-7. **Through a group.** jabellae's name `amigos` points to the group
+7. **Through a group.** lucia's name `amigos` points to the group
    `G₁ = {jorge, ana}`; sealing "to amigos" seals to `G₁`. When luis joins, the
    name moves to `G₂ = {jorge, ana, luis}`: new seals go to `G₂`, and luis does
    not see the photo sealed to `G₁` unless someone who can open it re-seals it —

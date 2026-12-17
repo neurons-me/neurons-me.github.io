@@ -197,7 +197,7 @@
 
 
   // ── LandingOrb: the .GUI orbs, as on the neurons.me index (index-gui.js MeMonad / MonadBubble):
-  //   kind "me"    → GUI.Widgets.Monad variant "identity", kind "me", seed "jabellae" (Storybook All.This/monad.ai → Identity);
+  //   kind "me"    → GUI.Widgets.Monad variant "identity", kind "me", seed "lucia" (Storybook All.This/monad.ai → Identity);
   //   kind "monad" → GUI.Widgets.Monad variant "bubble", kind "monad" (Storybook → Bubble), matte texture "A".
   // Same index-side tuning (full opacity, gentle float, faint halo, QR tooltip hidden), scaled up for a 16:9 card slot.
   // Without the widget it falls back to the static image.
@@ -220,7 +220,7 @@
           "& div[aria-hidden=true]": { width: "80% !important", height: "80% !important", borderRadius: "inherit" },
           "& div[aria-hidden=true] > div:first-of-type": { borderRadius: "inherit !important", borderWidth: "4px !important", boxShadow: dark ? "0 0 4px rgba(180,230,230,0.22) !important" : "0 0 4px rgba(0,90,122,0.18) !important" },
           "& div[aria-hidden=true] > div:last-of-type": { width: "22% !important", height: "22% !important", boxShadow: dark ? "0 0 4px rgba(234,252,250,0.35) !important" : "0 0 4px rgba(0,90,122,0.3) !important" } };
-      } }, h(Monad, { variant: "identity", kind: "me", seed: "jabellae", mode: "contained", size: Math.round(orb * 34 / 60) }));
+      } }, h(Monad, { variant: "identity", kind: "me", seed: "lucia", mode: "contained", size: Math.round(orb * 34 / 60) }));
     return h(Box, { role: "img", "aria-label": alt, sx: {
         ...slot,
         "@keyframes lBubFloat": Object.fromEntries(Object.keys(blob).map((p) => [p, { transform: `translateY(${lift[p][0]}px)`, borderRadius: blob[p] }])),

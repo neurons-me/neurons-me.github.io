@@ -126,7 +126,7 @@ const hash2 = getIdentity(me2).hash;
 assertEqual(hash1, hash2, "reconstructed identity must match original");
 ```
 
-Separately, `me["@"]("jabellae")` is not an identity assignment either — it's a normalized *claim*, recorded as an ordinary memory with operator `"@"` (axiom **A1**), validated against a DNS-like label grammar before it's accepted.
+Separately, `me["@"]("lucia")` is not an identity assignment either — it's a normalized *claim*, recorded as an ordinary memory with operator `"@"` (axiom **A1**), validated against a DNS-like label grammar before it's accepted.
 
 **Native model:** identity can be math you can redo, not a row a database handed you once. There is nothing in this repository resembling an autoincrement counter.
 

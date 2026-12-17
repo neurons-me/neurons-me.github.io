@@ -33,7 +33,7 @@ It is the protocol that closes the gap between:
   These two layers are separate concerns, implemented separately, but always composed in that order:
 
 ```
-me://jabellae.cleaker.me[surface:iphone]/wallet.balance
+me://lucia.cleaker.me[surface:iphone]/wallet.balance
          │                    │                 │
     topological           topological        semantic
     (find the             (find which        (resolve the
@@ -48,7 +48,7 @@ The NRP specifies the topological layer. The semantic layer is already specified
 
 ## 1. Definitions
 
-**Namespace** — A named semantic domain. Represented as a human-readable label (e.g., `jabellae.cleaker.me`). A namespace is owned by whoever holds its root key material. There is no central authority that grants or revokes a namespace.
+**Namespace** — A named semantic domain. Represented as a human-readable label (e.g., `lucia.cleaker.me`). A namespace is owned by whoever holds its root key material. There is no central authority that grants or revokes a namespace.
 
 **Surface** — A physical or logical runtime context that can hold a `.me` kernel instance and participate in the mesh. Examples: an iPhone app, a MacBook daemon, a server process, a browser tab. A surface has a name within a namespace.
 
@@ -172,7 +172,7 @@ claim_payload = base64url(nonce + expiry + claim_token)
 The claim payload is encoded into the URI:
 
 ```
-me://jabellae.cleaker.me[claim:CLAIM_PAYLOAD]/new-surface
+me://lucia.cleaker.me[claim:CLAIM_PAYLOAD]/new-surface
 ```
 
 And optionally rendered as a QR code for physical proximity pairing (already implemented in Cleaker).
@@ -224,7 +224,7 @@ The `me://` URI selector determines how topological resolution proceeds.
 ### 5.0 No selector — namespace-global resolution
 
 ```
-me://jabellae.cleaker.me/wallet.balance
+me://lucia.cleaker.me/wallet.balance
 ```
 
 When no selector is present, resolution is **namespace-global**. The daemon decides which surface to consult. The caller experiences this as "find anywhere in my namespace" — equivalent to a filesystem search across all mounted volumes. This is distinct from `[]` (explicit fanout): no selector means the namespace resolves intelligently; `[]` means the caller explicitly requests all surfaces.
@@ -232,7 +232,7 @@ When no selector is present, resolution is **namespace-global**. The daemon deci
 ### 5.1 `[current]` — current surface
 
 ```
-me://jabellae.cleaker.me[current]/profile.name
+me://lucia.cleaker.me[current]/profile.name
 // or equivalently:
 me://profile.name
 ```
@@ -242,7 +242,7 @@ Resolves entirely locally on the surface receiving the request. No topological r
 ### 5.2 `[surface:name]` — specific surface
 
 ```
-me://jabellae.cleaker.me[surface:iphone]/runtime.battery
+me://lucia.cleaker.me[surface:iphone]/runtime.battery
 ```
 
 1. Derive `target_id = HMAC-SHA256(namespace_key, "surface:iphone")`
@@ -254,7 +254,7 @@ me://jabellae.cleaker.me[surface:iphone]/runtime.battery
 ### 5.3 `[]` — broadcast to all surfaces
 
 ```
-me://jabellae.cleaker.me[]/chat
+me://lucia.cleaker.me[]/chat
 ```
 
 1. Read the full surface index
@@ -276,7 +276,7 @@ me://jabellae.cleaker.me[]/chat
 ### 5.4 `[claim:token]` — pairing handshake
 
 ```
-me://jabellae.cleaker.me[claim:CLAIM_PAYLOAD]/new-surface
+me://lucia.cleaker.me[claim:CLAIM_PAYLOAD]/new-surface
 ```
 
 Triggers the claim ceremony (Section 4). Does not proceed to semantic resolution — the claim selector is a control-plane operation, not a data-plane operation.

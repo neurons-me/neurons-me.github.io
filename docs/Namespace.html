@@ -73,23 +73,23 @@
 
     <p class="tag">.me — addressing</p>
     <h1>Namespace</h1>
-    <pre><code>jabellae.cleaker.me
-jabellae.local.cleaker
-me://jabellae.cleaker.me/profile.name</code></pre>
+    <pre><code>lucia.cleaker.me
+lucia.local.cleaker
+me://lucia.cleaker.me/profile.name</code></pre>
     <p>A namespace names <strong>WHICH</strong> tree of meaning you're addressing. Path (<code>me.whatever(what)</code>) names <strong>WHERE</strong> in it. Two different questions, answered two different ways — see <a href="https://neurons-me.github.io/.me/docs/Architecture.html">O(k) Semantic Kernel Architecture</a> for the tree the namespace points at.</p>
 
     <h2>Grammar</h2>
     <table>
-      <tr><td>handle</td><td>the claimed identity within a root — <code>jabellae</code></td></tr>
+      <tr><td>handle</td><td>the claimed identity within a root — <code>lucia</code></td></tr>
       <tr><td>root</td><td>the namespace's own anchor — <code>cleaker.me</code>, <code>local.cleaker</code>, any <code>&lt;root&gt;</code></td></tr>
-      <tr><td>handle.root</td><td>the composed namespace — <code>jabellae.cleaker.me</code></td></tr>
+      <tr><td>handle.root</td><td>the composed namespace — <code>lucia.cleaker.me</code></td></tr>
       <tr><td>path</td><td>local state within that tree — bookmarkable, shareable, survives a refresh</td></tr>
     </table>
     <pre><code>import me from "this.me";
 import cleaker from "cleaker";
 
-const identity = me("jabellae", "my-secret"); // who: offline identity
-const node = cleaker(identity, "cleaker.me");  // where: jabellae.cleaker.me
+const identity = me("lucia", "my-secret"); // who: offline identity
+const node = cleaker(identity, "cleaker.me");  // where: lucia.cleaker.me
 
 cleaker(identity);  // no namespace given → defaults to cleaker.me</code></pre>
 

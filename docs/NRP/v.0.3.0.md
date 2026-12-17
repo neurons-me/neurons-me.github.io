@@ -47,14 +47,14 @@ the normative protocol authority.
 The namespace and semantic path are the user-facing meaning:
 
 ```txt
-me://jabellae.cleaker.me/photos/iphone
+me://lucia.cleaker.me/photos/iphone
 ```
 
 Hosts, ports, URLs, gateway routes, and monad process names are execution
 details. They can change without changing what the URI means.
 
 ```txt
-jabellae.cleaker.me              -> namespace
+lucia.cleaker.me              -> namespace
 photos/iphone                    -> semantic path
 monadlisa@127.0.0.1:8161         -> execution route
 http://127.0.0.1:8161            -> transport only
@@ -65,20 +65,20 @@ http://127.0.0.1:8161            -> transport only
 The default public form has no execution selector:
 
 ```txt
-me://jabellae.cleaker.me/profile
+me://lucia.cleaker.me/profile
 ```
 
 Selectors constrain execution, not meaning:
 
 ```txt
-me://jabellae.cleaker.me[monadlisa]/profile
-me://jabellae.cleaker.me[monadluis]/profile
+me://lucia.cleaker.me[monadlisa]/profile
+me://lucia.cleaker.me[monadluis]/profile
 ```
 
 Both identify the same semantic target:
 
 ```txt
-jabellae.cleaker.me/profile
+lucia.cleaker.me/profile
 ```
 
 If both selected monads are authorized and synchronized, their answers must
@@ -89,7 +89,7 @@ converge. If they do not converge under synthesis, the result is `contested`.
 ## 1. Definitions
 
 **Namespace** - A name for a `.me`: the root of a `.me` tree
-(`jabellae.cleaker.me`), owned by whoever holds its root key material. There is
+(`lucia.cleaker.me`), owned by whoever holds its root key material. There is
 no central registry that grants or revokes a namespace.
 
 **monad** - A physical or logical runtime that can hold or reach a `.me` kernel
@@ -185,8 +185,8 @@ empty-selector  = ""
 Control-plane data is a path, not selector semantics:
 
 ```txt
-me://jabellae.cleaker.me/.mesh/monads
-me://jabellae.cleaker.me/.mesh/weights
+me://lucia.cleaker.me/.mesh/monads
+me://lucia.cleaker.me/.mesh/weights
 ```
 
 ---
