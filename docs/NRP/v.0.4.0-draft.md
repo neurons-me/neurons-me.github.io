@@ -191,7 +191,7 @@ Three different things travel in strings that look alike. They are not interchan
 | It names | Parts | Example | Owned by |
 |---|---|---|---|
 | **NRP target** | namespace, selector, operation, semantic path | `me://jabellae.cleaker.me/photos/iphone` | the `.me` tree |
-| **Transport address** | scheme, host, port | `http://fulltrailer.suis-macbook-air.local:9901` | the network: where a request goes |
+| **Transport address** | scheme, host, port | `http://fulltrailer.my-laptop.local:9901` | the network: where a request goes |
 | **Content surface** | a URL with ITS OWN path | `https://example.com/articles/transport` | that site |
 
 Rules:
@@ -244,7 +244,7 @@ Where the parsers differ today (so nobody reads one as the other):
 - A **verifiable identity** is evidence that the actor behind a name is the one that was there before: a claim record and
   signatures against it, checked against a trust reference the verifier already has.
 
-Canonicalizing a name proves neither of the others. `suis-macbook-air.local` is not unique across networks; `localhost` and
+Canonicalizing a name proves neither of the others. `my-laptop.local` is not unique across networks; `localhost` and
 `127.0.0.1` mean "this machine" wherever they are read; the control of a DNS name such as `cleaker.me` can change. "The same
 namespace" means the same name. It does not mean the same server, the same actor or the same tree.
 

@@ -19,9 +19,9 @@ graph database." **The knowledge graph is the kernel's semantic memory log,
 read back.**
 
 ```
-me://suis-macbook-air.local/surface.host.cpu
-me://suis-macbook-air.local/surface.host.memory
-me://suis-macbook-air.local/surface.host.storage
+me://my-laptop.local/surface.host.cpu
+me://my-laptop.local/surface.host.memory
+me://my-laptop.local/surface.host.storage
 ```
 
 Write it once, through the right primitive, and it is already a graph node —

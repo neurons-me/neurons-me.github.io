@@ -55,7 +55,7 @@ Bare surfaces are hostname tokens:
 ```txt
 jabellae @ wikipedia.com
 jabellae @ localhost
-jabellae @ suis-macbook-air.local
+jabellae @ my-laptop.local
 ```
 
 ---
@@ -110,7 +110,7 @@ The surface value is passed through the `NamespaceChannel.surface` field after r
 ```txt
 Surface type       Example
 ──────────────     ─────────────────────────────
-local monad        suis-macbook-air.local
+local monad        my-laptop.local
 hostname           cleaker.me
 full URI           "https://wikipedia.com/Scarab"
 service endpoint   "ws://local.netget/nrp"

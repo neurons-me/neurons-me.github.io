@@ -128,12 +128,12 @@ The frontend served here is the **NetGet Dashboard app**, built with `this.gui`.
 
 | Property | Value |
 |---|---|
-| Example | `suis-macbook-air.local` |
+| Example | `my-laptop.local` |
 | Handled by | `surface_proxy.lua` → active monad |
 | Resolved via | Monad registration table (`apps.json`) |
 | Surface | Monad with highest `lastSeenMs` for this namespace root |
 
-The machine's mDNS hostname becomes the root access point for its namespace. A request to `suis-macbook-air.local` is proxied to whichever monad registered most recently — the "winning" surface of that namespace.
+The machine's mDNS hostname becomes the root access point for its namespace. A request to `my-laptop.local` is proxied to whichever monad registered most recently — the "winning" surface of that namespace.
 
 This is the local-network entry point for the namespace. No DNS, no internet required.
 
@@ -143,7 +143,7 @@ This is the local-network entry point for the namespace. No DNS, no internet req
 
 | Property | Value |
 |---|---|
-| Example | `jabellae.suis-macbook-air.local` |
+| Example | `jabellae.my-laptop.local` |
 | Handled by | `nrp_handle.lua` → NRP handle lookup → monad |
 | Resolved via | Handle registry on the gateway |
 | Surface | Monad owning that handle |
@@ -171,7 +171,7 @@ Connects directly to a specific monad instance by port, bypassing the gateway. U
 
 | Property | Value |
 |---|---|
-| Example | `187.146.246.96` |
+| Example | `203.0.113.10` |
 | Handled by | NetGet OpenResty (same config as local) |
 | Surface | Same as `local.netget` if no domain is mapped |
 
